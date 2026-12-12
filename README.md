@@ -13,7 +13,7 @@ This project provides an elegant digital wedding invitation inspired by traditio
 ## Features and Animations
 
 - **Animated Curtain Opening**: Velvet-and-gold double-door entrance (`InvitationOpening.jsx`) with rotating mandala motifs, radial sparkle burst on entry, and ambient floating petals/gold dust.
-- **Hero & Shimmer Typography**: Script typography (`Great Vibes`) with animated gold shimmer text on the couple's names (`.shimmer`), parallax rotating mandala background, and real-time days/hours/minutes/seconds countdown.
+- **Hero & Readable Typography**: Clean, modern couple-name typography (`Poppins`) paired with animated gold shimmer accents (`.shimmer`), `Playfair Display` headings, `Lato` body copy, parallax rotating mandala background, and real-time days/hours/minutes/seconds countdown.
 - **Interactive Tap/Click Petal Burst**: Clicking or tapping anywhere inside the invitation triggers a subtle petal shower (`TapBurst` in `Effects.jsx`), automatically disabled when `prefers-reduced-motion` is enabled.
 - **Family Blessings Section**: Gold-framed showcase for both families' details with reveal transitions.
 - **Ceremony Timeline with Festive Effects**: Dedicated cards with marigold *toran* dividers for Haldi, Mehendi, Sangeet, Wedding, and Reception, paired with ceremony-specific `EventFx` decorations (falling golden drops, twinkling bulbs with swinging lanterns, swinging temple bells, and firework bursts).
@@ -29,7 +29,7 @@ This project provides an elegant digital wedding invitation inspired by traditio
 ## Technologies Used
 
 - **Frontend**: React 18, Vite 5, Tailwind CSS 3, Framer Motion 11, Lucide React
-- **Styling & Typography**: Custom Tailwind palette (`maroon`, `deep`, `ivory`, `gold`, `champagne`, `rose`) with Google Fonts (*Great Vibes*, *Cormorant Garamond*, *EB Garamond*)
+- **Styling & Typography**: Custom Tailwind palette (`maroon`, `deep`, `ivory`, `gold`, `champagne`, `rose`) with Google Fonts (*Poppins*, *Playfair Display*, *Lato*)
 - **Backend (Optional Self-Hosted RSVP Server)**: Node.js built-in `node:http`, `node:fs/promises`, and `node:crypto` modules
 - **Testing**: Node.js built-in test runner (`node --test`)
 
