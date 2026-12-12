@@ -1,4 +1,4 @@
-import {motion} from 'framer-motion'; import c from '../weddingConfig'; import {Mandala,Divider,Reveal,Toran} from './Deco'
+import {motion} from 'framer-motion'; import c from '../weddingConfig'; import {Mandala,Divider,Reveal,Toran} from './Deco'; import {Diyas} from './Effects'
 export default function FooterSection(){return <footer className="velvet text-center overflow-hidden"><Toran/><div className="px-6 py-28">
 <motion.div initial={{rotate:-90,scale:.4,opacity:0}} whileInView={{rotate:0,scale:1,opacity:1}} viewport={{once:true}} transition={{duration:2.2}} className="w-56 mx-auto"><Mandala/></motion.div>
-<Reveal delay={.5}><p className="italic my-6 max-w-md mx-auto">Thank you for being part of our story. We can't wait to celebrate with you.</p><h2 className="font-script text-6xl">{c.bride} &amp; {c.groom}</h2><Divider/><p className="font-display text-2xl">{c.dateText}</p><p className="text-gold text-3xl mt-4" aria-hidden="true">❀ ❦ ❀</p></Reveal></div></footer>}
+<Reveal delay={.5}><p className="italic my-6 max-w-md mx-auto">Thank you for being part of our story. We can't wait to celebrate with you.</p><h2 className="font-script text-6xl">{c.bride} &amp; {c.groom}</h2><Divider/><p className="font-display text-2xl">{c.dateText}</p><p className="text-gold text-3xl mt-4" aria-hidden="true">❀ ❦ ❀</p><Diyas/></Reveal></div></footer>}

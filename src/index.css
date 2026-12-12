@@ -21,3 +21,17 @@ html{scroll-behavior:smooth}body{@apply bg-ivory text-maroon font-body text-lg o
 .bars i{display:block;width:3px;height:14px;background:currentColor;animation:bar .9s ease-in-out infinite alternate}
 @keyframes bar{to{height:4px}}
 @media(prefers-reduced-motion:reduce){.dust{display:none}.spin,.bars i{animation:none}.btn{transition:none}}
+.shimmer{background:linear-gradient(110deg,#701c32 40%,#d8b15e 50%,#701c32 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .15em .25em;margin-bottom:-.25em;animation:shine 5s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+.drop{position:absolute;top:-16px;width:9px;height:13px;border-radius:80% 0;animation:drop 8s linear infinite}
+@keyframes drop{to{top:100%;transform:translateX(30px) rotate(540deg)}}
+.bulb{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 12px 4px #ffc85a;animation:blink 1.6s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.2}}
+.swing{position:absolute;top:52px;transform-origin:top center;animation:swing 2.4s ease-in-out infinite alternate}
+.swing{rotate:0deg}@keyframes swing{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.boom{position:absolute;width:4px;height:4px;animation:boom 2.8s ease-out infinite;opacity:0}
+.boom i{position:absolute;width:3px;height:14px;border-radius:2px;background:#ffd978;box-shadow:0 0 8px #ffb347}
+@keyframes boom{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%,100%{transform:scale(1.3);opacity:0}}
+.flame{animation:flame .9s ease-in-out infinite alternate}
+@keyframes flame{to{filter:drop-shadow(0 0 14px #ffb347);transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.drop,.boom{display:none}.shimmer,.bulb,.swing,.flame{animation:none}}
