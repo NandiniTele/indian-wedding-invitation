@@ -2,7 +2,7 @@
 html{scroll-behavior:smooth}
 body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed overflow-x-hidden antialiased}
 .sec{@apply px-6 py-20 text-center max-w-3xl mx-auto}
-.h{@apply font-display font-semibold text-3xl sm:text-4xl md:text-5xl leading-tight mb-6 sm:mb-8}
+.h{@apply font-display font-semibold text-4xl sm:text-5xl tracking-wide leading-tight mb-6 sm:mb-8}
 .btn{@apply inline-flex items-center gap-2 rounded-full bg-maroon text-ivory px-7 py-3 border border-gold font-medium tracking-wide;transition:transform .3s,box-shadow .3s}
 .btn:hover{transform:scale(1.04);box-shadow:0 0 24px #c5a05aaa}.btn:active{transform:scale(.96)}
 .arch{border:2px solid #c59a3d;border-radius:999px 999px 8px 8px;outline:1px solid #c59a3d;outline-offset:6px}
@@ -19,7 +19,7 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 @keyframes dust{0%,100%{opacity:0;transform:translateY(20px)}50%{opacity:.8;transform:translate(14px,-40px)}}
 .bars i{display:block;width:3px;height:14px;background:currentColor;animation:bar .9s ease-in-out infinite alternate}
 @keyframes bar{to{height:4px}}
-.shimmer{background:linear-gradient(110deg,#701c32 40%,#d8b15e 50%,#701c32 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .1em;animation:shine 5s linear infinite}
+.shimmer{background:linear-gradient(110deg,#701c32 32%,#b8893a 48%,#e8c87a 52%,#701c32 68%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em .22em .28em;margin-bottom:-.2em;animation:shine 6s ease-in-out infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
 .drop{position:absolute;top:-16px;width:9px;height:13px;border-radius:80% 0;animation:drop 8s linear infinite}
 @keyframes drop{to{top:100%;transform:translateX(30px) rotate(540deg)}}

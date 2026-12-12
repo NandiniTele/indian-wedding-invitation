@@ -8,8 +8,8 @@ return <AnimatePresence>{!open&&<motion.div key="o" className="fixed inset-0 z-5
 <Ambient/>
 <motion.div exit={{opacity:0,scale:1.15}} transition={{duration:.8}} className="relative h-full overflow-y-auto flex text-ivory text-center p-6">
 <motion.div animate={{boxShadow:go?'0 0 90px 20px #c5a05a':'0 0 30px 0 #c5a05a44'}} className="frame m-auto bg-deep/95 rounded-t-[999px] px-6 pt-20 pb-10 w-full max-w-sm">
-<p className="italic text-champagne text-base sm:text-lg tracking-wide">You are invited to the wedding of</p>
-<h1 className="font-names font-bold tracking-wide text-4xl sm:text-5xl my-5 leading-snug">{name(c.bride,.4)}{name(<span className="font-display italic font-medium text-2xl sm:text-3xl text-gold my-1">&amp;</span>,.9)}{name(c.groom,1.3)}</h1><p className="text-base sm:text-lg tracking-wide">{c.dateText}</p>
-<button onClick={enter} className="btn !bg-gradient-to-r from-champagne to-gold !text-deep font-semibold mt-7">Enter invitation</button></motion.div></motion.div>
+<p className="font-display italic text-champagne text-lg sm:text-xl tracking-wide">You are invited to the wedding of</p>
+<h1 className="font-script text-5xl sm:text-6xl my-4 leading-[1.25] tracking-[0.02em] drop-shadow-[0_2px_14px_rgba(232,214,172,0.35)]">{name(c.bride,.4)}{name(<span className="font-display italic font-medium text-2xl sm:text-3xl text-gold my-1">&amp;</span>,.9)}{name(c.groom,1.3)}</h1><p className="font-display text-xl sm:text-2xl tracking-wider text-champagne/95">{c.dateText}</p>
+<button onClick={enter} className="btn !bg-gradient-to-r from-champagne to-gold !text-deep font-semibold tracking-wide mt-7">Enter invitation</button></motion.div></motion.div>
 {go&&!still&&[...Array(24)].map((_,i)=><motion.i key={i} className="absolute left-1/2 top-1/2 w-2 h-2 rounded-full bg-champagne" animate={{x:Math.cos(i)*(90+i*9),y:Math.sin(i)*(90+i*9),opacity:0}} transition={{duration:1.4}}/>)}
 </motion.div>}</AnimatePresence>}
