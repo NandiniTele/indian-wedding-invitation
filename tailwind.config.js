@@ -1,0 +1,1 @@
+export default {content:['./index.html','./src/**/*.{js,jsx}'],theme:{extend:{colors:{maroon:'#701c32',deep:'#570d25',ivory:'#fff9ef',gold:'#c5a05a',champagne:'#e8d6ac',rose:'#d9a5a5'},fontFamily:{script:['"Great Vibes"','cursive'],display:['"Cormorant Garamond"','serif'],body:['"EB Garamond"','Georgia','serif']}}}}

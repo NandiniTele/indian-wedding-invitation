@@ -1,0 +1,23 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:smooth}body{@apply bg-ivory text-maroon font-body text-lg overflow-x-hidden}
+.sec{@apply px-6 py-20 text-center max-w-3xl mx-auto}.h{@apply font-display text-4xl mb-8}
+.btn{@apply inline-flex items-center gap-2 rounded-full bg-maroon text-ivory px-7 py-3 border border-gold}
+.arch{border:2px solid #c59a3d;border-radius:999px 999px 8px 8px;outline:1px solid #c59a3d;outline-offset:6px}
+:focus-visible{outline:3px solid #c59a3d;outline-offset:3px}
+.petal{position:fixed;top:-20px;width:10px;height:14px;border-radius:80% 0;background:#e39a2d;pointer-events:none;animation:fall 12s linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(500deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal{display:none}}
+.h{@apply font-semibold text-5xl}
+.paper{background:radial-gradient(circle at 50% 0,#fff 0,#fff9ef 40%,#f3e6c8)}
+.velvet{background:repeating-radial-gradient(circle at 50% 50%,#ffffff08 0 2px,transparent 2px 9px),radial-gradient(circle,#701c32,#570d25 70%,#35061a);@apply text-ivory}
+.frame{position:relative;border:1px solid #c5a05a;outline:1px solid #c5a05a;outline-offset:6px}
+.frame::before,.frame::after{content:'❦';position:absolute;color:#c5a05a;font-size:28px;line-height:1}
+.frame::before{top:8px;left:10px}.frame::after{bottom:8px;right:10px;transform:rotate(180deg)}
+.btn{transition:transform .3s,box-shadow .3s}.btn:hover{transform:scale(1.04);box-shadow:0 0 24px #c5a05aaa}.btn:active{transform:scale(.96)}
+.spin{animation:spin 90s linear infinite}
+.dust{position:fixed;width:4px;height:4px;border-radius:50%;background:#e8c46a;box-shadow:0 0 8px 2px #c5a05a;pointer-events:none;animation:dust 9s ease-in-out infinite}
+@keyframes dust{0%,100%{opacity:0;transform:translateY(20px)}50%{opacity:.8;transform:translate(14px,-40px)}}
+.petal{background:linear-gradient(135deg,#d9a5a5,#a8304c);z-index:30;opacity:.75}
+.bars i{display:block;width:3px;height:14px;background:currentColor;animation:bar .9s ease-in-out infinite alternate}
+@keyframes bar{to{height:4px}}
+@media(prefers-reduced-motion:reduce){.dust{display:none}.spin,.bars i{animation:none}.btn{transition:none}}
