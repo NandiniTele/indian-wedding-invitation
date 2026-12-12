@@ -197,15 +197,19 @@ node server/index.js
 
 ## Deployment (Vercel)
 
-This project builds as a static Vite React site (`dist/`), making it ready for Vercel out of the box:
+This project builds as a static Vite React site (`dist/`), making it ready for Vercel out of the box without a `vercel.json` file (there are no client-side sub-routes):
 
-1. Import the `NandiniTele/indian-wedding-invitation` repository into **Vercel**.
-2. Keep the **Framework Preset** as **Vite** (or set the following explicitly):
+1. **Import from GitHub**: Log in to [Vercel](https://vercel.com), click **Add New… → Project**, and import `NandiniTele/indian-wedding-invitation`.
+2. **Configure Vite Build Settings**:
+   - **Framework Preset**: `Vite`
+   - **Root Directory**: `./`
+   - **Install Command**: `npm install`
    - **Build Command**: `npm run build`
    - **Output Directory**: `dist`
-   - **Install Command**: `npm install`
-3. **Environment Variables**: None are required by default.
-4. **RSVP Configuration for Static Hosting**: Since Vercel hosts the static frontend build without running the local `server/index.js` JSON-file server, set either `rsvp.endpoint` (e.g., a Formspree URL or separately hosted API) or `rsvp.whatsapp` in [`src/weddingConfig.js`](src/weddingConfig.js) before deploying.
+3. **Environment Variables**: None are required.
+4. **Deploy**: Click **Deploy** and wait for Vercel to run `npm run build` and publish the `dist/` output.
+5. **Redeploy After GitHub Updates**: Any new commit pushed to the `main` branch on GitHub automatically triggers a new Vercel production deployment (you can also manually redeploy from the **Deployments** tab in the Vercel dashboard).
+6. **RSVP Limitations & External Configuration**: Vercel's static Vite hosting does not run the local Node.js server (`server/index.js`) or provide persistent filesystem storage for `data/rsvps.json`. The site remains fully usable without a backend, and to collect live RSVPs on Vercel, configure either `rsvp.whatsapp` (zero-backend WhatsApp message flow) or `rsvp.endpoint` (a free/external JSON form endpoint such as Formspree, or a separately hosted backend) in [`src/weddingConfig.js`](src/weddingConfig.js) and push the update.
 
 ---
 
