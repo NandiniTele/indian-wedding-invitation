@@ -1,19 +1,171 @@
 export default {
-  bride:'Ananya', groom:'Arjun',
-  invite:'With the blessings of our elders, we joyfully invite you to celebrate our wedding.',
-  date:'2027-02-14T10:30:00+05:30', dateText:'Sunday, 14 February 2027',
-  families:[
-    {title:"The bride's family", parents:'Smt. Lakshmi & Sri Ramesh Rao', line:'Beloved daughter, from Vijayawada'},
-    {title:"The groom's family", parents:'Smt. Meera & Sri Suresh Sharma', line:'Beloved son, from Hyderabad'}],
-  events:[
-    {name:'Haldi',image:'p1.jpg',date:'12 February',time:'9:00 AM',venue:'Family home',text:'Turmeric, laughter and blessings.'},
-    {name:'Mehendi',image:'p2.jpg',date:'12 February',time:'4:00 PM',venue:'Garden lawn',text:'An afternoon of henna and song.'},
-    {name:'Sangeet',image:'p2.jpg',date:'13 February',time:'7:00 PM',venue:'Grand hall',text:'Both families take the floor.'},
-    {name:'Wedding',image:'p3.jpg',date:'14 February',time:'10:30 AM',venue:'Main mandapam',text:'The sacred vows around the fire.'},
-    {name:'Reception',image:'p4.jpg',date:'14 February',time:'7:30 PM',venue:'Grand hall',text:'Dinner and good wishes.'}],
-  venue:{name:'Your Wedding Venue',address:'MG Road, Vijayawada, Andhra Pradesh, India'},
-  photos:[], // couple photos for a gallery, e.g. ['us1.jpg']; put files in /public
-  video:'',   // e.g. 'prewedding.mp4'
-  music:'',   // e.g. 'music.mp3'; empty plays a soft built-in melody
-  rsvp:{endpoint:'/api/rsvp', whatsapp:''} // form endpoint URL, or number like '9198XXXXXXXX'
+  bride: 'Rashmika Mandanna',
+  groom: 'Vijay Deverakonda',
+  bridePhoto: 'bride.webp',
+  groomPhoto: 'groom.webp',
+  brideLabel: 'The Bride',
+  groomLabel: 'The Groom',
+  brideLine: 'Grace, warmth, and timeless tradition',
+  groomLine: 'Poise, strength, and quiet devotion',
+  invite: 'With the blessings of our elders, we joyfully invite you to celebrate our wedding.',
+  conceptNote: 'Fictional concept & demo wedding invitation showcase — not an official announcement.',
+  date: '2027-02-14T10:30:00+05:30',
+  dateText: 'Sunday, 14 February 2027',
+  families: [
+    {
+      title: "The bride's family",
+      parents: 'Smt. Lakshmi & Sri Ramesh Rao',
+      line: 'Beloved daughter, from Vijayawada',
+    },
+    {
+      title: "The groom's family",
+      parents: 'Smt. Meera & Sri Suresh Sharma',
+      line: 'Beloved son, from Hyderabad',
+    },
+  ],
+  story: [
+    {
+      stage: 'Chapter I',
+      title: 'The First Meeting',
+      date: 'Autumn 2022',
+      text: 'A chance conversation beneath warm courtyard lanterns turned a brief greeting into hours of effortless laughter.',
+    },
+    {
+      stage: 'Chapter II',
+      title: 'A Beautiful Friendship',
+      date: 'Spring 2023',
+      text: 'Shared playlists, handwritten notes, and long evening drives wove a quiet, unmistakable bond between two worlds.',
+    },
+    {
+      stage: 'Chapter III',
+      title: 'Falling in Love',
+      date: 'Monsoon 2024',
+      text: 'Somewhere between rainy terrace coffees and quiet glances, friendship softened into a promise neither needed to speak aloud.',
+    },
+    {
+      stage: 'Chapter IV',
+      title: 'The Proposal',
+      date: 'Winter 2025',
+      text: 'By still palace waters at twilight, surrounded by marigolds and candlelight, one heartfelt question changed everything.',
+    },
+    {
+      stage: 'Chapter V',
+      title: 'Forever Begins',
+      date: '14 February 2027',
+      text: 'With the blessings of our families and loved ones, we step hand in hand toward the sacred fire and a lifetime together.',
+    },
+  ],
+  events: [
+    {
+      name: 'Haldi',
+      photo: 'haldi.jpg',
+      date: '12 February',
+      time: '9:00 AM',
+      venue: 'Family Courtyard',
+      attire: 'Shades of Turmeric & Ivory',
+      text: 'Turmeric, marigold showers, laughter and warm morning blessings.',
+    },
+    {
+      name: 'Mehendi',
+      photo: 'mehendi.jpg',
+      date: '12 February',
+      time: '4:00 PM',
+      venue: 'Palace Garden Lawn',
+      attire: 'Emerald, Rose & Botanical Prints',
+      text: 'An afternoon of intricate henna, folk melodies and sunlit joy.',
+    },
+    {
+      name: 'Sangeet',
+      photo: 'sangeet.jpg',
+      date: '13 February',
+      time: '7:00 PM',
+      venue: 'Grand Darbar Hall',
+      attire: 'Midnight Velvet & Champagne Gold',
+      text: 'An enchanted evening of music, choreography and both families taking the floor.',
+    },
+    {
+      name: 'Wedding Ceremony',
+      photo: 'wedding.jpg',
+      date: '14 February',
+      time: '10:30 AM',
+      venue: 'Main Mandapam',
+      attire: 'Traditional Kanjeevaram & Heritage Silk',
+      text: 'Sacred Vedic chants, floral garlands and the seven vows around the holy fire.',
+    },
+    {
+      name: 'Reception',
+      photo: 'reception.jpg',
+      date: '14 February',
+      time: '7:30 PM',
+      venue: 'Royal Banquet Terrace',
+      attire: 'Regal Evening Traditional',
+      text: 'A candlelit dinner, warm toasts and cherished wishes under the stars.',
+    },
+  ],
+  venue: {
+    name: 'Your Wedding Venue',
+    address: 'MG Road, Vijayawada, Andhra Pradesh, India',
+  },
+  photos: [
+    {
+      src: 'prewedding/01-royal-palace.webp',
+      caption: 'Morning light through the carved sandstone colonnade',
+      theme: 'Royal Palace',
+    },
+    {
+      src: 'prewedding/02-closeup-portrait.webp',
+      caption: 'Quiet stillness in ivory and antique gold',
+      theme: 'Intimate Portrait',
+    },
+    {
+      src: 'prewedding/03-sunset-terrace.webp',
+      caption: 'Golden hour by the serene palace waters',
+      theme: 'Sunset Terrace',
+    },
+    {
+      src: 'prewedding/04-candid-laughter.webp',
+      caption: 'Unscripted laughter on the heritage balcony',
+      theme: 'Candid Moments',
+    },
+    {
+      src: 'prewedding/05-lake-boat.webp',
+      caption: 'Drifting across amber reflections at dusk',
+      theme: 'Lake Reflections',
+    },
+    {
+      src: 'prewedding/06-mughal-garden.webp',
+      caption: 'Hand in hand through blooming rose and jasmine gardens',
+      theme: 'Garden Walk',
+    },
+    {
+      src: 'prewedding/07-floral-archway.webp',
+      caption: 'Beneath cascading marigolds, tuberoses and blush roses',
+      theme: 'Floral Heritage',
+    },
+    {
+      src: 'prewedding/08-lantern-courtyard.webp',
+      caption: 'Twilight vows lit by a hundred brass lanterns and diyas',
+      theme: 'Twilight Courtyard',
+    },
+    {
+      src: 'prewedding/09-twilight-palace.webp',
+      caption: 'Where the sky turns indigo above the candlelit terrace',
+      theme: 'Royal Dusk',
+    },
+  ],
+  gallery: {
+    title: 'Pre-Wedding Photoshoot',
+    subtitle: 'A curated editorial portrait series across heritage courtyards, gardens, and twilight waters.',
+    showCaptions: true,
+    columns: 3,
+  },
+  video: 'prewedding/prewedding-film.webm',
+  videoPoster: 'prewedding/09-twilight-palace.webp',
+  videoTitle: 'The Pre-Wedding Film',
+  videoSubtitle: 'A glimpse into our quiet moments before the celebrations begin.',
+  music: '', // e.g. 'music.mp3'; empty plays a soft built-in melody
+  rsvp: {
+    endpoint: '/api/rsvp',
+    whatsapp: '',
+  },
 }

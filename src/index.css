@@ -4,17 +4,18 @@ html{scroll-behavior:smooth}
 body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed overflow-x-hidden antialiased}
 .sec{@apply px-6 py-20 text-center max-w-3xl mx-auto}
 .h{@apply font-display font-semibold text-4xl sm:text-5xl tracking-wide leading-tight mb-6 sm:mb-8}
-.btn{@apply inline-flex items-center gap-2 rounded-full bg-maroon text-ivory px-7 py-3 border border-gold font-medium tracking-wide;transition:transform .3s,box-shadow .3s}
+.btn{@apply inline-flex items-center gap-2 rounded-full bg-maroon text-ivory px-7 py-3 border border-gold font-medium tracking-wide shadow-lg;transition:transform .3s,box-shadow .3s}
 .btn:hover{transform:scale(1.04);box-shadow:0 0 24px #c5a05aaa}.btn:active{transform:scale(.96)}
-.arch{border:2px solid #c59a3d;border-radius:999px 999px 8px 8px;outline:1px solid #c59a3d;outline-offset:6px}
+.arch{border:2px solid #c59a3d;border-radius:999px 999px 10px 10px;outline:1px solid #c5a05a;outline-offset:6px;box-shadow:0 24px 60px -16px rgba(53,6,26,.35),0 0 28px rgba(197,160,90,.24)}
 :focus-visible{outline:3px solid #c5a05a;outline-offset:3px}
 .petal{position:fixed;top:-20px;width:10px;height:14px;border-radius:80% 0;background:linear-gradient(135deg,#d9a5a5,#a8304c);z-index:30;opacity:.75;pointer-events:none;animation:fall 12s linear infinite}
 @keyframes fall{to{transform:translate(60px,110vh) rotate(500deg)}}
-.paper{background:radial-gradient(circle at 50% 0,#fff 0,#fff9ef 40%,#f3e6c8)}
+.paper{background:radial-gradient(circle at 50% 0,#fff 0,#fff9ef 44%,#f3e6c8 100%)}
 .velvet{background:repeating-radial-gradient(circle at 50% 50%,#ffffff08 0 2px,transparent 2px 9px),radial-gradient(circle,#701c32,#570d25 70%,#35061a);@apply text-ivory}
-.frame{position:relative;border:1px solid #c5a05a;outline:1px solid #c5a05a;outline-offset:6px}
-.frame::before,.frame::after{content:'❦';position:absolute;color:#c5a05a;font-size:28px;line-height:1}
+.frame{position:relative;border:1px solid #c5a05a;outline:1px solid #c5a05a;outline-offset:6px;box-shadow:0 20px 50px -18px rgba(42,8,20,.28)}
+.frame::before,.frame::after{content:'❦';position:absolute;color:#c5a05a;font-size:26px;line-height:1;pointer-events:none}
 .frame::before{top:8px;left:10px}.frame::after{bottom:8px;right:10px;transform:rotate(180deg)}
+.lux-card{box-shadow:0 26px 64px -18px rgba(32,5,16,.48),0 0 32px rgba(197,160,90,.22)}
 .spin{animation:spin 90s linear infinite}
 .dust{position:fixed;width:4px;height:4px;border-radius:50%;background:#e8c46a;box-shadow:0 0 8px 2px #c5a05a;pointer-events:none;animation:dust 9s ease-in-out infinite}
 @keyframes dust{0%,100%{opacity:0;transform:translateY(20px)}50%{opacity:.8;transform:translate(14px,-40px)}}
@@ -22,6 +23,7 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 @keyframes bar{to{height:4px}}
 .bride-groom-names{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;line-height:1.25;letter-spacing:.01em}
 .shimmer{background:linear-gradient(110deg,#701c32 32%,#b8893a 48%,#e8c87a 52%,#701c32 68%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.06em .18em .18em;margin-bottom:-.12em;animation:shine 6s ease-in-out infinite}
+.shimmer-gold{background:linear-gradient(110deg,#e8d6ac 38%,#fff7de 50%,#c5a05a 62%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
 .drop{position:absolute;top:-16px;width:9px;height:13px;border-radius:80% 0;animation:drop 8s linear infinite}
 @keyframes drop{to{top:100%;transform:translateX(30px) rotate(540deg)}}
@@ -34,4 +36,4 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 @keyframes boom{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%,100%{transform:scale(1.3);opacity:0}}
 .flame{animation:flame .9s ease-in-out infinite alternate}
 @keyframes flame{to{filter:drop-shadow(0 0 14px #ffb347);transform:scale(1.08)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal,.dust,.drop,.boom{display:none}.spin,.bars i,.shimmer,.bulb,.swing,.flame{animation:none}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal,.dust,.drop,.boom{display:none}.spin,.bars i,.shimmer,.shimmer-gold,.bulb,.swing,.flame{animation:none}.btn{transition:none}}

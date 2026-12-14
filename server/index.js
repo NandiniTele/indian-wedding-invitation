@@ -28,6 +28,7 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
   '.mp3': 'audio/mpeg',
   '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
 };
@@ -58,9 +59,16 @@ async function readRsvps() {
 
 async function writeRsvps(list) {
   await ensureStore();
+  const payload = JSON.stringify(list, null, 2) + '\n';
   const tmpFile = `${RSVP_FILE}.tmp`;
-  await fs.writeFile(tmpFile, JSON.stringify(list, null, 2) + '\n', 'utf8');
-  await fs.rename(tmpFile, RSVP_FILE);
+  await fs.writeFile(tmpFile, payload, 'utf8');
+  try {
+    await fs.rename(tmpFile, RSVP_FILE);
+  } catch (err) {
+    if (err.code !== 'EPERM' && err.code !== 'EBUSY') throw err;
+    await fs.writeFile(RSVP_FILE, payload, 'utf8');
+    await fs.rm(tmpFile, { force: true }).catch(() => {});
+  }
 }
 
 function sendJson(res, status, data) {

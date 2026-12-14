@@ -97,14 +97,18 @@ describe('Wedding Invitation Backend & Static Server', () => {
     assert.equal(delData.ok, true);
   });
 
-  it('serves built frontend index.html and static SVG assets', async () => {
+  it('serves built frontend index.html and static media assets', async () => {
     const htmlRes = await fetch(`${baseUrl}/`);
     assert.equal(htmlRes.status, 200);
     const html = await htmlRes.text();
-    assert.match(html, /Ananya & Arjun \| Wedding Invitation/);
+    assert.match(html, /Rashmika Mandanna & Vijay Deverakonda \| Wedding Invitation/);
 
-    const svgRes = await fetch(`${baseUrl}/p1.svg`);
-    assert.equal(svgRes.status, 200);
-    assert.match(svgRes.headers.get('content-type') || '', /image\/svg\+xml/);
+    const imgRes = await fetch(`${baseUrl}/prewedding/01-royal-palace.webp`);
+    assert.equal(imgRes.status, 200);
+    assert.match(imgRes.headers.get('content-type') || '', /image\/webp/);
+
+    const vidRes = await fetch(`${baseUrl}/prewedding/prewedding-film.webm`);
+    assert.equal(vidRes.status, 200);
+    assert.match(vidRes.headers.get('content-type') || '', /video\/webm/);
   });
 });

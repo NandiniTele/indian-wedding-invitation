@@ -15,10 +15,12 @@ This project provides an elegant digital wedding invitation inspired by traditio
 - **Animated Curtain Opening**: Velvet-and-gold double-door entrance (`InvitationOpening.jsx`) with rotating mandala motifs, radial sparkle burst on entry, and ambient floating petals/gold dust.
 - **Hero & Luxury Italic Typography**: Romantic `Playfair Display Italic` for the couple's names paired with subtle burgundy-to-gold shimmer (`.shimmer`), `Cormorant Garamond` headings and dates, `Lato` supporting text, parallax rotating mandala background, and real-time days/hours/minutes/seconds countdown.
 - **Interactive Tap/Click Petal Burst**: Clicking or tapping anywhere inside the invitation triggers a subtle petal shower (`TapBurst` in `Effects.jsx`), automatically disabled when `prefers-reduced-motion` is enabled.
-- **Family Blessings Section**: Gold-framed showcase for both families' details with reveal transitions.
-- **Ceremony Timeline with Festive Effects**: Dedicated cards with marigold *toran* dividers for Haldi, Mehendi, Sangeet, Wedding, and Reception, paired with ceremony-specific `EventFx` decorations (falling golden drops, twinkling bulbs with swinging lanterns, swinging temple bells, and firework bursts).
+- **Celebrated Couple Portraits & Family Blessings**: Ornamental gold-framed portraits for the bride and groom (`FamilySection.jsx`) paired with family blessing cards.
+- **Our Story Timeline**: Five-chapter couple journey (`StorySection.jsx`) with animated timeline markers.
+- **Ceremony Timeline with Festive Effects**: Dedicated cards with marigold *toran* dividers and unique photography for Haldi, Mehendi, Sangeet, Wedding Ceremony, and Reception (`EventTimeline.jsx`), paired with ceremony-specific `EventFx` decorations.
 - **Venue & Directions**: Architectural illustration, embedded Google Maps preview, and one-click Google Maps directions link.
-- **Photo Gallery & Video Support**: Masonry-style responsive photo grid with keyboard (`ArrowLeft`/`ArrowRight`) and touch-swipe lightbox modal, plus optional pre-wedding video player.
+- **Cinematic Pre-Wedding Film**: Dedicated full-width 16:9 poster and video player section (`VideoSection.jsx`) that hides gracefully when unconfigured.
+- **Pre-Wedding Photoshoot Gallery & Lightbox**: Masonry-style responsive photo grid (`PhotoGallery.jsx`) with captions, theme tags, keyboard (`ArrowLeft`/`ArrowRight`) and touch-swipe lightbox modal.
 - **Background Music Controller**: Plays a custom audio track from `public/` or falls back to a built-in Web Audio API melody with play/pause and mute/unmute controls.
 - **RSVP Form**: Supports JSON POST endpoints (e.g., Formspree or the built-in Node API), WhatsApp message fallback, guest count stepper (0–20), attendance toggle, and client-side validation.
 - **Glowing Footer Diyas**: Animated mandala reveal paired with flickering diyas (`Diyas` in `Effects.jsx`).
@@ -53,9 +55,10 @@ This project provides an elegant digital wedding invitation inspired by traditio
 
 ```text
 indian-wedding-invitation/
-├── public/                       # Static media assets (photos, SVG placeholders, optional audio/video)
-│   ├── p1.jpg ... p4.jpg
-│   └── p1.svg ... p4.svg
+├── public/                       # Static media assets (portraits, event photos, pre-wedding gallery & film)
+│   ├── prewedding/               # Pre-wedding photoshoot images and film teaser
+│   ├── bride.webp, groom.webp    # Bride & groom portraits
+│   └── haldi.jpg ... wedding.jpg # Event ceremony photographs
 ├── scripts/
 │   └── dev.js                    # Helper script to run backend server and Vite dev server together
 ├── server/
@@ -65,8 +68,8 @@ indian-wedding-invitation/
 │   │   ├── Countdown.jsx         # Live days/hours/minutes/seconds countdown
 │   │   ├── Deco.jsx              # Mandala SVG, dividers, marigold Toran, floating petals/dust
 │   │   ├── Effects.jsx           # Ceremony EventFx animations, footer Diyas, and TapBurst
-│   │   ├── EventTimeline.jsx     # Haldi, Mehendi, Sangeet, Wedding, Reception sections
-│   │   ├── FamilySection.jsx     # Bride & groom family blessings
+│   │   ├── EventTimeline.jsx     # Haldi, Mehendi, Sangeet, Wedding Ceremony, Reception sections
+│   │   ├── FamilySection.jsx     # Bride & groom ornamental portraits and family blessings
 │   │   ├── FooterSection.jsx     # Closing blessing, animated mandala, and flickering diyas
 │   │   ├── HeroSection.jsx       # Couple names with shimmer effect, invite message & countdown band
 │   │   ├── InvitationOpening.jsx # Animated double-door entrance screen
@@ -74,7 +77,9 @@ indian-wedding-invitation/
 │   │   ├── PhotoGallery.jsx      # Masonry gallery + keyboard/touch lightbox modal
 │   │   ├── RSVPSection.jsx       # RSVP form with endpoint & WhatsApp support
 │   │   ├── ScrollTools.jsx       # Top scroll progress bar & back-to-top button
-│   │   └── VenueSection.jsx      # Venue address, embedded map & directions link
+│   │   ├── StorySection.jsx      # Couple story timeline
+│   │   ├── VenueSection.jsx      # Venue address, embedded map & directions link
+│   │   └── VideoSection.jsx      # Dedicated 16:9 pre-wedding film section
 │   ├── index.css                 # Tailwind layers & custom CSS keyframe animations
 │   ├── main.jsx                  # Root React application
 │   └── weddingConfig.js          # Central configuration for names, dates, events, venue & media

@@ -1,3 +1,64 @@
-import c from '../weddingConfig'; import {Divider,Reveal} from './Deco'
-export default function FamilySection(){return <section className="paper px-6 py-24 text-center"><div className="frame max-w-xl mx-auto px-6 py-14"><Reveal><h2 className="h">With the blessings of</h2></Reveal>
-{c.families.map((f,i)=><Reveal key={f.title} delay={.25*(i+1)}>{i>0?<Divider/>:<div className="h-8"/>}<h3 className="font-display italic text-xl text-maroon/80">{f.title}</h3><p className="font-display font-semibold text-3xl sm:text-4xl my-2 leading-snug tracking-wide">{f.parents}</p><p className="text-base sm:text-lg text-maroon/90">{f.line}</p></Reveal>)}</div></section>}
+import {motion,useReducedMotion} from 'framer-motion'
+import c from '../weddingConfig'
+import {Divider,Mandala,Reveal} from './Deco'
+
+export default function FamilySection(){
+  const still=useReducedMotion()
+  const portraits=[
+    {src:c.bridePhoto,name:c.bride,role:c.brideLabel||'The Bride',line:c.brideLine},
+    {src:c.groomPhoto,name:c.groom,role:c.groomLabel||'The Groom',line:c.groomLine},
+  ]
+
+  return <section className="paper px-5 sm:px-8 py-24 text-center relative overflow-hidden">
+    <div className="max-w-4xl mx-auto">
+      <Reveal>
+        <p className="uppercase tracking-[0.28em] text-xs text-gold mb-2">Bride &amp; Groom</p>
+        <h2 className="h !mb-2">The Celebrated Couple</h2>
+        <Divider/>
+      </Reveal>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-14 mt-12 mb-20">
+        {portraits.map((p,idx)=>(
+          <Reveal key={p.role} delay={idx*.18} className="flex flex-col items-center">
+            <div className="relative w-full max-w-sm">
+              <div className="absolute -inset-4 rounded-t-full border border-gold/30 pointer-events-none" aria-hidden="true"/>
+              <Mandala className="w-14 h-14 mx-auto -mb-5 relative z-10 bg-ivory rounded-full p-1 border border-gold/60"/>
+              <motion.div
+                initial={still?{opacity:1}:{clipPath:'inset(10% 10% 10% 10%)',opacity:.4}}
+                whileInView={{clipPath:'inset(0% 0% 0% 0%)',opacity:1}}
+                viewport={{once:true,amount:.2}}
+                transition={{duration:1.1,delay:idx*.15}}
+                className="arch overflow-hidden bg-deep/5 group"
+              >
+                <img
+                  src={p.src}
+                  alt={`${p.name} — ${p.role}`}
+                  className="w-full aspect-[3/4] object-cover object-top transition duration-700 group-hover:scale-105"
+                />
+              </motion.div>
+            </div>
+            <div className="mt-7">
+              <span className="inline-block uppercase tracking-[0.24em] text-xs text-gold border-b border-gold/50 pb-1">{p.role}</span>
+              <h3 className="bride-groom-names text-3xl sm:text-4xl mt-3 leading-tight text-maroon">{p.name}</h3>
+              {p.line&&<p className="italic text-maroon/80 mt-2 max-w-xs mx-auto">{p.line}</p>}
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      <div className="frame max-w-xl mx-auto px-6 py-14 bg-ivory/75">
+        <Reveal>
+          <h2 className="h">With the blessings of</h2>
+        </Reveal>
+        {c.families.map((f,i)=>(
+          <Reveal key={f.title} delay={.2*(i+1)}>
+            {i>0?<Divider/>:<div className="h-4"/>}
+            <h3 className="italic text-maroon/85">{f.title}</h3>
+            <p className="font-display text-3xl my-2">{f.parents}</p>
+            <p>{f.line}</p>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+}
