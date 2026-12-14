@@ -15,5 +15,5 @@ export default {
   photos:[], // couple photos for a gallery, e.g. ['us1.jpg']; put files in /public
   video:'',   // e.g. 'prewedding.mp4'
   music:'',   // e.g. 'music.mp3'; empty plays a soft built-in melody
-  rsvp:{endpoint:'', whatsapp:''} // form endpoint URL, or number like '9198XXXXXXXX'
+  rsvp:{endpoint:'/api/rsvp', whatsapp:''} // form endpoint URL, or number like '9198XXXXXXXX'
 }
