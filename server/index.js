@@ -10,8 +10,10 @@ const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const DATA_DIR = path.join(ROOT_DIR, 'data');
 const RSVP_FILE = path.join(DATA_DIR, 'rsvps.json');
 
-const PORT = Number(process.env.PORT) || 3001;
+export const DEFAULT_PORT = 3001;
+const PORT = Number(process.env.PORT) || DEFAULT_PORT;
 const MAX_BODY_BYTES = 32 * 1024;
+const APP_ID = 'indian-wedding-invitation';
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -235,7 +237,12 @@ export function createServer() {
     }
 
     if (req.method === 'GET' && pathname === '/api/health') {
-      sendJson(res, 200, { ok: true, status: 'healthy', timestamp: new Date().toISOString() });
+      sendJson(res, 200, {
+        ok: true,
+        status: 'healthy',
+        app: APP_ID,
+        timestamp: new Date().toISOString(),
+      });
       return;
     }
 
@@ -321,11 +328,128 @@ export function createServer() {
   });
 }
 
+function tryListen(server, port, host) {
+  return new Promise((resolve, reject) => {
+    const onError = (err) => {
+      server.off('listening', onListening);
+      reject(err);
+    };
+    const onListening = () => {
+      server.off('error', onError);
+      const addr = server.address();
+      resolve(typeof addr === 'object' && addr ? addr.port : port);
+    };
+    server.once('error', onError);
+    server.once('listening', onListening);
+    if (host) {
+      server.listen(port, host);
+    } else {
+      server.listen(port);
+    }
+  });
+}
+
+export async function probeExistingServer(port, timeoutMs = 600) {
+  const hosts = ['127.0.0.1', '[::1]'];
+  for (const host of hosts) {
+    const baseUrl = `http://${host}:${port}`;
+    try {
+      const healthRes = await fetch(`${baseUrl}/api/health`, {
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (!healthRes.ok) continue;
+      const health = await healthRes.json().catch(() => null);
+      if (!health || health.ok !== true || health.status !== 'healthy') continue;
+
+      if (health.app === APP_ID) {
+        return { matches: true, baseUrl, port };
+      }
+
+      // Fallback check for an earlier instance of this same project without health.app
+      const rsvpRes = await fetch(`${baseUrl}/api/rsvp`, {
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (!rsvpRes.ok) continue;
+      const rsvpData = await rsvpRes.json().catch(() => null);
+      if (
+        rsvpData &&
+        rsvpData.ok === true &&
+        typeof rsvpData.count === 'number' &&
+        Array.isArray(rsvpData.rsvps)
+      ) {
+        return { matches: true, baseUrl, port };
+      }
+    } catch {
+      // Connection failed, timed out, or non-HTTP service
+    }
+  }
+  return { matches: false, baseUrl: null, port };
+}
+
+export async function startServer({
+  port = Number(process.env.PORT) || PORT,
+  host,
+  reuseExisting = true,
+  maxPortAttempts = 20,
+} = {}) {
+  await ensureStore();
+
+  const tryPorts = [];
+  for (let i = 0; i <= maxPortAttempts; i += 1) {
+    tryPorts.push(port + i);
+  }
+  tryPorts.push(0);
+
+  for (const candidatePort of tryPorts) {
+    const server = createServer();
+    try {
+      const boundPort = await tryListen(server, candidatePort, host);
+      const urlHost = host && host !== '0.0.0.0' && host !== '::' ? host : 'localhost';
+      const targetHost = host && host !== '0.0.0.0' && host !== '::' ? host : '127.0.0.1';
+      return {
+        server,
+        port: boundPort,
+        url: `http://${urlHost}:${boundPort}`,
+        targetUrl: `http://${targetHost}:${boundPort}`,
+        reused: false,
+        fallbackFrom: candidatePort !== port ? port : null,
+      };
+    } catch (err) {
+      if (err?.code !== 'EADDRINUSE' && err?.code !== 'EACCES') {
+        throw err;
+      }
+
+      if (reuseExisting && candidatePort !== 0) {
+        const probe = await probeExistingServer(candidatePort);
+        if (probe.matches) {
+          return {
+            server: null,
+            port: candidatePort,
+            url: `http://localhost:${candidatePort}`,
+            targetUrl: probe.baseUrl,
+            reused: true,
+            fallbackFrom: candidatePort !== port ? port : null,
+          };
+        }
+      }
+    }
+  }
+
+  throw new Error(`Unable to start server on port ${port} or fallback ports.`);
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
-  await ensureStore();
-  const server = createServer();
-  server.listen(PORT, () => {
-    console.log(`Wedding invitation server running at http://localhost:${PORT}`);
-  });
+  const result = await startServer({ port: PORT });
+  if (result.reused) {
+    console.log(
+      `Existing wedding invitation server detected at ${result.url} (reusing active instance).`
+    );
+  } else if (result.fallbackFrom) {
+    console.log(
+      `Port ${result.fallbackFrom} is occupied by another process. Wedding invitation server running at ${result.url}`
+    );
+  } else {
+    console.log(`Wedding invitation server running at ${result.url}`);
+  }
 }

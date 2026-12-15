@@ -109,48 +109,33 @@ export default {
   photos: [
     {
       src: 'prewedding/01-royal-palace.webp',
-      caption: 'Morning light through the carved sandstone colonnade',
-      theme: 'Royal Palace',
+      caption: 'Radiant smiles in ivory couture and crimson heirloom weaves',
+      theme: 'Regal Editorial',
     },
     {
       src: 'prewedding/02-closeup-portrait.webp',
-      caption: 'Quiet stillness in ivory and antique gold',
-      theme: 'Intimate Portrait',
+      caption: 'A gentle forehead kiss amidst blush rose garlands and heirloom weaves',
+      theme: 'Tender Blessing',
     },
     {
       src: 'prewedding/03-sunset-terrace.webp',
-      caption: 'Golden hour by the serene palace waters',
-      theme: 'Sunset Terrace',
+      caption: 'Pure laughter on a carpet of rose petals in sunlit pastels',
+      theme: 'Sunlit Festivities',
     },
     {
       src: 'prewedding/04-candid-laughter.webp',
-      caption: 'Unscripted laughter on the heritage balcony',
+      caption: 'Playful embraces and candid laughter in crimson and ivory',
       theme: 'Candid Moments',
     },
     {
       src: 'prewedding/05-lake-boat.webp',
-      caption: 'Drifting across amber reflections at dusk',
+      caption: 'Drifting across sunlit waters in a flower-garlanded wooden boat',
       theme: 'Lake Reflections',
     },
     {
-      src: 'prewedding/06-mughal-garden.webp',
-      caption: 'Hand in hand through blooming rose and jasmine gardens',
-      theme: 'Garden Walk',
-    },
-    {
-      src: 'prewedding/07-floral-archway.webp',
-      caption: 'Beneath cascading marigolds, tuberoses and blush roses',
-      theme: 'Floral Heritage',
-    },
-    {
-      src: 'prewedding/08-lantern-courtyard.webp',
-      caption: 'Twilight vows lit by a hundred brass lanterns and diyas',
-      theme: 'Twilight Courtyard',
-    },
-    {
-      src: 'prewedding/09-twilight-palace.webp',
-      caption: 'Where the sky turns indigo above the candlelit terrace',
-      theme: 'Royal Dusk',
+      src: 'prewedding/06-starlit-soiree.webp',
+      caption: 'Joyful laughter under warm evening lights in silver and midnight velvet',
+      theme: 'Starlit Soiree',
     },
   ],
   gallery: {
@@ -160,7 +145,7 @@ export default {
     columns: 3,
   },
   video: 'prewedding/prewedding-film.webm',
-  videoPoster: 'prewedding/09-twilight-palace.webp',
+  videoPoster: '',
   videoTitle: 'The Pre-Wedding Film',
   videoSubtitle: 'A glimpse into our quiet moments before the celebrations begin.',
   music: '', // e.g. 'music.mp3'; empty plays a soft built-in melody

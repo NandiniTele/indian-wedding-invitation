@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createServer } from '../server/index.js';
+import http from 'node:http';
+import { createServer, startServer } from '../server/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -110,5 +111,57 @@ describe('Wedding Invitation Backend & Static Server', () => {
     const vidRes = await fetch(`${baseUrl}/prewedding/prewedding-film.webm`);
     assert.equal(vidRes.status, 200);
     assert.match(vidRes.headers.get('content-type') || '', /video\/webm/);
+  });
+
+  it('reuses an existing instance of this project when port is occupied by it', async () => {
+    const existingPort = server.address().port;
+    const result = await startServer({
+      port: existingPort,
+      host: '127.0.0.1',
+      reuseExisting: true,
+    });
+
+    assert.equal(result.reused, true);
+    assert.equal(result.server, null);
+    assert.equal(result.port, existingPort);
+    assert.equal(result.targetUrl, `http://127.0.0.1:${existingPort}`);
+  });
+
+  it('falls back to a free port when occupied by an unrelated server without killing it', async () => {
+    const unrelated = http.createServer((_req, res) => {
+      res.writeHead(200, { 'Content-Type': 'text/plain' });
+      res.end('unrelated-service');
+    });
+    await new Promise((resolve) => unrelated.listen(0, '127.0.0.1', resolve));
+    const busyPort = unrelated.address().port;
+
+    let started;
+    try {
+      started = await startServer({
+        port: busyPort,
+        host: '127.0.0.1',
+        reuseExisting: true,
+      });
+
+      assert.equal(started.reused, false);
+      assert.equal(started.fallbackFrom, busyPort);
+      assert.notEqual(started.port, busyPort);
+      assert.ok(started.server);
+
+      const unrelatedRes = await fetch(`http://127.0.0.1:${busyPort}/`);
+      assert.equal(unrelatedRes.status, 200);
+      assert.equal(await unrelatedRes.text(), 'unrelated-service');
+
+      const healthRes = await fetch(`${started.targetUrl}/api/health`);
+      assert.equal(healthRes.status, 200);
+      const health = await healthRes.json();
+      assert.equal(health.ok, true);
+      assert.equal(health.app, 'indian-wedding-invitation');
+    } finally {
+      if (started?.server) {
+        await new Promise((resolve) => started.server.close(resolve));
+      }
+      await new Promise((resolve) => unrelated.close(resolve));
+    }
   });
 });
