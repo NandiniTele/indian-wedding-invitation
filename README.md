@@ -1,6 +1,14 @@
 # Srishti & Vaibhav: Wedding Invitation
 
-A single-page wedding invitation built with React, Vite, Tailwind CSS and Framer Motion.
+This is the personal wedding invitation website for **Srishti Sahni & Vaibhav Aggarwal**
+(2 February 2027, Trinantara Resort and Spa, Jim Corbett).
+
+**View the invitation:** https://srishtisahni.github.io/wedding-invitation/
+(moving to https://www.vaibhavandsrishti.com)
+
+This is a personal site, not a template; the names, photos and details are ours.
+
+It's a single-page site built with React, Vite, Tailwind CSS and Framer Motion.
 Originally based on [NandiniTele/indian-wedding-invitation](https://github.com/NandiniTele/indian-wedding-invitation),
 with the event cards and link-preview setup adapted from a second template.
 
