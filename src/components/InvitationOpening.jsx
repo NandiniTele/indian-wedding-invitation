@@ -1,7 +1,17 @@
-import {useState} from 'react'; import {AnimatePresence,motion,useReducedMotion} from 'framer-motion'; import c from '../weddingConfig'; import {Mandala,Ambient} from './Deco'; import {startMusic} from './MusicController'
+import {useEffect,useState} from 'react'; import {AnimatePresence,motion,useReducedMotion} from 'framer-motion'; import c from '../weddingConfig'; import {Mandala,Ambient} from './Deco'; import {startMusic} from './MusicController'
 // First name on line 1, surname on line 2, so both names always break the same way
 export const twoLines=(n)=>{const i=n.indexOf(' ');return i<0?n:<>{n.slice(0,i)}<br/>{n.slice(i+1)}</>}
-export default function InvitationOpening({open,onOpen}){const still=useReducedMotion(),[go,setGo]=useState(false)
+// While the doors are showing, paint the page and the browser's bars maroon
+// (Safari/Chrome tint their top and bottom bars from these), then restore cream.
+// same shade as inside the arch card (bg-deep at 95% over the velvet doors)
+const OPENER_BG='#5a0f27',PAGE_BG='#fff9ef'
+function useBrowserChrome(open){useEffect(()=>{
+ const color=open?PAGE_BG:OPENER_BG
+ document.documentElement.style.backgroundColor=color;document.body.style.backgroundColor=color
+ let meta=document.querySelector('meta[name="theme-color"]')
+ if(!meta){meta=document.createElement('meta');meta.name='theme-color';document.head.appendChild(meta)}
+ meta.content=color},[open])}
+export default function InvitationOpening({open,onOpen}){const still=useReducedMotion(),[go,setGo]=useState(false);useBrowserChrome(open)
 const enter=()=>{if(go)return;setGo(true);startMusic();setTimeout(onOpen,still?0:800)}
 const name=(t,d)=><motion.span className="block" initial={{opacity:0,y:20,filter:'blur(8px)'}} animate={{opacity:1,y:0,filter:'blur(0px)'}} transition={{delay:d,duration:1.2}}>{t}</motion.span>
 return <AnimatePresence>{!open&&<motion.div key="o" className="fixed inset-0 z-50 overflow-hidden" exit={{opacity:.99}} transition={{duration:1.9}}>
