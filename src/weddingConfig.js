@@ -1,156 +1,141 @@
 export default {
-  bride: 'Rashmika Mandanna',
-  groom: 'Vijay Deverakonda',
-  bridePhoto: 'bride.webp',
-  groomPhoto: 'groom.webp',
+  bride: 'Srishti Sahni',
+  groom: 'Vaibhav Aggarwal',
+  // File names are case-sensitive once hosted (.JPG ≠ .jpg)
+  bridePhoto: 'bride.JPG',
+  groomPhoto: 'groom.JPG',
+  // Optional framing inside the arch: position = which part of the photo to keep,
+  // zoom = how far to zoom in, origin = point to zoom towards (x% y%)
+  brideFrame: { position: '50% 0%', zoom: 1 },
+  groomFrame: { position: '50% 100%', zoom: 1.5, origin: '52% 49%' },
   brideLabel: 'The Bride',
   groomLabel: 'The Groom',
   brideLine: 'Grace, warmth, and timeless tradition',
   groomLine: 'Poise, strength, and quiet devotion',
-  invite: 'With the blessings of our elders, we joyfully invite you to celebrate our wedding.',
-  conceptNote: 'Fictional concept & demo wedding invitation showcase — not an official announcement.',
-  date: '2027-02-14T10:30:00+05:30',
-  dateText: 'Sunday, 14 February 2027',
+  invite: 'With the blessings of our elders, we cordially invite you to join us for two days of love, laughter, blessings, and unforgettable memories as we begin our forever.',
+  date: '2027-02-02T19:00:00+05:30',
+  dateText: 'Tuesday, 2 February 2027',
   families: [
     {
       title: "The bride's family",
-      parents: 'Smt. Lakshmi & Sri Ramesh Rao',
-      line: 'Beloved daughter, from Vijayawada',
+      parents: 'Smt. Ritika & Sh. Rajeev Sahni',
+      line: 'Grand D/o Late Smt. Kamlesh & Late Sh. Satish Chandra Sahni',
     },
     {
       title: "The groom's family",
-      parents: 'Smt. Meera & Sri Suresh Sharma',
-      line: 'Beloved son, from Hyderabad',
+      parents: 'Smt. Manju & Sh. Rajkumar Aggarwal',
+      line: 'Grand S/o Late Smt. Sumitra Devi & Late Sh. Laxmi Narayan Aggarwal',
     },
   ],
   story: [
     {
       stage: 'Chapter I',
       title: 'The First Meeting',
-      date: 'Autumn 2022',
-      text: 'A chance conversation beneath warm courtyard lanterns turned a brief greeting into hours of effortless laughter.',
+      date: 'August 2016',
+      text: 'Week one of college, one row apart in a maths lecture: a whispered conversation that started it all.',
     },
     {
       stage: 'Chapter II',
       title: 'A Beautiful Friendship',
-      date: 'Spring 2023',
-      text: 'Shared playlists, handwritten notes, and long evening drives wove a quiet, unmistakable bond between two worlds.',
+      date: 'September 2016',
+      text: 'Classmates became close friends. Shared projects, late-night assignments and endless conversations made the bond grow stronger with time.',
     },
     {
       stage: 'Chapter III',
       title: 'Falling in Love',
-      date: 'Monsoon 2024',
-      text: 'Somewhere between rainy terrace coffees and quiet glances, friendship softened into a promise neither needed to speak aloud.',
+      date: '',
+      text: 'Over the years, friends became each other’s go-to person, and somewhere along the way, friendship quietly turned into love.',
     },
     {
       stage: 'Chapter IV',
-      title: 'The Proposal',
-      date: 'Winter 2025',
-      text: 'By still palace waters at twilight, surrounded by marigolds and candlelight, one heartfelt question changed everything.',
+      title: 'The Roka',
+      date: '1 May 2026',
+      text: 'With the blessings of both families, the bond was made official at an intimate roka ceremony, surrounded by loved ones, laughter and joy.',
     },
     {
       stage: 'Chapter V',
       title: 'Forever Begins',
-      date: '14 February 2027',
-      text: 'With the blessings of our families and loved ones, we step hand in hand toward the sacred fire and a lifetime together.',
+      date: '2 February 2027',
+      text: 'Ten years after that first maths lecture, two classmates take the pheras together, hand in hand towards a lifetime of togetherness.',
     },
   ],
+  // Event cards (design from wedding-invitation-2)
+  eventsIntro: {
+    heading: 'The Celebrations',
+    lead: 'Days of colour, music and blessings',
+  },
+  // date: 'YYYY-MM-DD' (shown as "TUE · 02 FEB 2027")
+  // icon: 'rings' | 'mehendi' | 'haldi' | 'sangeet' | 'mandap' | 'diya'
+  // accent: colour of the icon, dot and glow on that card
+  // venue: shown on the card; "View on Map" searches Google Maps for it
+  //        (set mapHref to use an exact Google Maps link instead)
+  // tagline: short bold-italic line under the venue
+  // Use '\n' inside time/venue/tagline to force a line break.
   events: [
     {
-      name: 'Haldi',
-      photo: 'haldi.jpg',
-      date: '12 February',
-      time: '9:00 AM',
-      venue: 'Family Courtyard',
-      attire: 'Shades of Turmeric & Ivory',
-      text: 'Turmeric, marigold showers, laughter and warm morning blessings.',
-    },
-    {
       name: 'Mehendi',
-      photo: 'mehendi.jpg',
-      date: '12 February',
-      time: '4:00 PM',
-      venue: 'Palace Garden Lawn',
-      attire: 'Emerald, Rose & Botanical Prints',
-      text: 'An afternoon of intricate henna, folk melodies and sunlit joy.',
+      icon: 'mehendi',
+      accent: '#9fd27a',
+      date: '2027-02-01',
+      time: '1:00 PM',
+      venue: 'Poolside\nTrinantara Resort and Spa',
+      mapHref: 'https://www.google.com/maps/search/?api=1&query=Trinantara%20Resort%20and%20Spa%2C%20Khempur%20Gebua%20Village%2C%20Jim%20Corbett%2C%20Khempur%2C%20Uttarakhand%20244715',
+      tagline: 'Apnon ki mehfil!',
     },
     {
-      name: 'Sangeet',
-      photo: 'sangeet.jpg',
-      date: '13 February',
+      name: 'Ring Ceremony',
+      icon: 'rings',
+      accent: '#6fa8f0',
+      date: '2027-02-01',
       time: '7:00 PM',
-      venue: 'Grand Darbar Hall',
-      attire: 'Midnight Velvet & Champagne Gold',
-      text: 'An enchanted evening of music, choreography and both families taking the floor.',
+      venue: 'Conference Hall\nTrinantara Resort and Spa',
+      mapHref: 'https://www.google.com/maps/search/?api=1&query=Trinantara%20Resort%20and%20Spa%2C%20Khempur%20Gebua%20Village%2C%20Jim%20Corbett%2C%20Khempur%2C%20Uttarakhand%20244715',
+      tagline: 'Put your sparkle on!',
+    },
+    {
+      name: 'Haldi Carnival',
+      icon: 'haldi',
+      accent: '#f5c933',
+      date: '2027-02-02',
+      time: '11:00 AM',
+      venue: 'Kingfisher Lawn\nTrinantara Resort and Spa',
+      mapHref: 'https://www.google.com/maps/search/?api=1&query=Trinantara%20Resort%20and%20Spa%2C%20Khempur%20Gebua%20Village%2C%20Jim%20Corbett%2C%20Khempur%2C%20Uttarakhand%20244715',
+      tagline: 'Rangon ki bahaar!',
     },
     {
       name: 'Wedding Ceremony',
-      photo: 'wedding.jpg',
-      date: '14 February',
-      time: '10:30 AM',
-      venue: 'Main Mandapam',
-      attire: 'Traditional Kanjeevaram & Heritage Silk',
-      text: 'Sacred Vedic chants, floral garlands and the seven vows around the holy fire.',
-    },
-    {
-      name: 'Reception',
-      photo: 'reception.jpg',
-      date: '14 February',
-      time: '7:30 PM',
-      venue: 'Royal Banquet Terrace',
-      attire: 'Regal Evening Traditional',
-      text: 'A candlelit dinner, warm toasts and cherished wishes under the stars.',
+      icon: 'mandap',
+      accent: '#ff8a5c',
+      date: '2027-02-02',
+      time: '7:00 PM',
+      venue: 'Heartland Lawn\nTrinantara Resort and Spa',
+      mapHref: 'https://www.google.com/maps/search/?api=1&query=Trinantara%20Resort%20and%20Spa%2C%20Khempur%20Gebua%20Village%2C%20Jim%20Corbett%2C%20Khempur%2C%20Uttarakhand%20244715',
+      tagline: 'A lifetime of love...',
     },
   ],
   venue: {
-    name: 'Your Wedding Venue',
-    address: 'MG Road, Vijayawada, Andhra Pradesh, India',
+    name: 'Trinantara Resort and Spa',
+    address: 'Jim Corbett, Uttarakhand',
+    // full address used for the embedded map and "Get directions" (not shown as text)
+    mapQuery: 'Trinantara Resort and Spa, Khempur Gebua Village, Jim Corbett, Khempur, Uttarakhand 244715',
+    mapZoom: 9, // embedded map zoom: lower = further out (about 10 = region, 15 = streets)
   },
-  photos: [
-    {
-      src: 'prewedding/01-royal-palace.webp',
-      caption: 'Radiant smiles in ivory couture and crimson heirloom weaves',
-      theme: 'Regal Editorial',
-    },
-    {
-      src: 'prewedding/02-closeup-portrait.webp',
-      caption: 'A gentle forehead kiss amidst blush rose garlands and heirloom weaves',
-      theme: 'Tender Blessing',
-    },
-    {
-      src: 'prewedding/03-sunset-terrace.webp',
-      caption: 'Pure laughter on a carpet of rose petals in sunlit pastels',
-      theme: 'Sunlit Festivities',
-    },
-    {
-      src: 'prewedding/04-candid-laughter.webp',
-      caption: 'Playful embraces and candid laughter in crimson and ivory',
-      theme: 'Candid Moments',
-    },
-    {
-      src: 'prewedding/05-lake-boat.webp',
-      caption: 'Drifting across sunlit waters in a flower-garlanded wooden boat',
-      theme: 'Lake Reflections',
-    },
-    {
-      src: 'prewedding/06-starlit-soiree.webp',
-      caption: 'Joyful laughter under warm evening lights in silver and midnight velvet',
-      theme: 'Starlit Soiree',
-    },
-  ],
-  gallery: {
-    title: 'Pre-Wedding Photoshoot',
-    subtitle: 'A curated editorial portrait series across heritage courtyards, gardens, and twilight waters.',
-    showCaptions: true,
-    columns: 3,
+  music: 'music.mp3', // Gallan Do (Rangle Sardar, Hargun Kaur), in public/; empty plays a soft built-in melody
+  // WhatsApp / social link preview (Open Graph). Ported from wedding-invitation-2.
+  share: {
+    // Your live address, e.g. 'https://srishtiwedsvaibhav.com'. WhatsApp needs a full
+    // https:// link to show the preview image, so the image only appears once this is set
+    // (or VITE_SITE_URL is set at build time, or the site is built on Vercel).
+    siteUrl: 'https://www.vaibhavandsrishti.com',
+    image: 'og-image.jpg', // 1200×630 picture in public/; skipped if the file doesn't exist
+    imageAlt: 'Srishti & Vaibhav wedding invitation',
+    description: '', // empty = built automatically from names and date
   },
-  video: 'prewedding/prewedding-film.webm',
-  videoPoster: '',
-  videoTitle: 'The Pre-Wedding Film',
-  videoSubtitle: 'A glimpse into our quiet moments before the celebrations begin.',
-  music: '', // e.g. 'music.mp3'; empty plays a soft built-in melody
   rsvp: {
-    endpoint: '/api/rsvp',
+    // Paste the Google Apps Script web-app URL here (see apps-script/SETUP.md).
+    endpoint: '',
     whatsapp: '',
+    deadline: '10th January 2027', // shown as "Please let us know by …"
+    aadhaarNote: 'Please upload a photo or PDF for hotel check-in.',
   },
 }

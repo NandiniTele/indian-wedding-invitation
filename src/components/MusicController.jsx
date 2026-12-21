@@ -1,7 +1,7 @@
 import {useState} from 'react'; import {Volume2,VolumeX,Play,Pause} from 'lucide-react'; import c from '../weddingConfig'
 let audio,ctx,gain,n=0
 export function startMusic(){
- if(c.music){audio=new Audio(c.music);audio.loop=true;audio.play().catch(()=>{});return}
+ if(c.music){audio=new Audio(c.music);audio.loop=true;audio.volume=.5;audio.play().catch(()=>{});return}
  ctx=new (window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.connect(ctx.destination)
  const notes=[261.6,293.7,329.6,392,440,392,329.6,293.7]
  setInterval(()=>{if(ctx.state!=='running')return;[notes[n++%8],130.8].forEach(f=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime

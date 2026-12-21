@@ -16,9 +16,7 @@ export default function FooterSection(){
         <Divider dark/>
         <p className="font-display font-semibold text-2xl sm:text-3xl tracking-wider text-champagne mt-2">{c.dateText}</p>
         <p className="text-gold text-3xl mt-4" aria-hidden="true">❀ ❦ ❀</p>
-        <Diyas/>
-        {c.conceptNote&&<p className="mt-10 text-xs tracking-wide text-champagne/70 italic max-w-md mx-auto">{c.conceptNote}</p>}
-      </Reveal>
+        <Diyas/>      </Reveal>
     </div>
   </footer>
 }

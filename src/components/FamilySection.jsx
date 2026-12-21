@@ -5,8 +5,8 @@ import {Divider,Mandala,Reveal} from './Deco'
 export default function FamilySection(){
   const still=useReducedMotion()
   const portraits=[
-    {src:c.bridePhoto,name:c.bride,role:c.brideLabel||'The Bride',line:c.brideLine},
-    {src:c.groomPhoto,name:c.groom,role:c.groomLabel||'The Groom',line:c.groomLine},
+    {src:c.bridePhoto,name:c.bride,role:c.brideLabel||'The Bride',line:c.brideLine,frame:c.brideFrame||{}},
+    {src:c.groomPhoto,name:c.groom,role:c.groomLabel||'The Groom',line:c.groomLine,frame:c.groomFrame||{}},
   ]
 
   return <section className="paper px-5 sm:px-8 py-24 text-center relative overflow-hidden">
@@ -30,11 +30,15 @@ export default function FamilySection(){
                 transition={{duration:1.1,delay:idx*.15}}
                 className="arch overflow-hidden bg-deep/5 group"
               >
-                <img
-                  src={p.src}
-                  alt={`${p.name} — ${p.role}`}
-                  className="w-full aspect-[3/4] object-cover object-top transition duration-700 group-hover:scale-105"
-                />
+                {/* zoom wrapper keeps per-photo framing separate from the hover zoom on the img */}
+                <div style={{transform:`scale(${p.frame.zoom||1})`,transformOrigin:p.frame.origin||'50% 50%'}}>
+                  <img
+                    src={p.src}
+                    alt={`${p.name} — ${p.role}`}
+                    style={{objectPosition:p.frame.position||'50% 0%'}}
+                    className="w-full aspect-[3/4] object-cover transition duration-700 group-hover:scale-105"
+                  />
+                </div>
               </motion.div>
             </div>
             <div className="mt-7">
@@ -55,7 +59,7 @@ export default function FamilySection(){
             {i>0?<Divider/>:<div className="h-4"/>}
             <h3 className="italic text-maroon/85">{f.title}</h3>
             <p className="font-display text-3xl my-2">{f.parents}</p>
-            <p>{f.line}</p>
+            <p className="text-[14px]">{f.line}</p>
           </Reveal>
         ))}
       </div>

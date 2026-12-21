@@ -1,11 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
 @tailwind base;@tailwind components;@tailwind utilities;
 html{scroll-behavior:smooth}
 body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed overflow-x-hidden antialiased}
-.sec{@apply px-6 py-20 text-center max-w-3xl mx-auto}
 .h{@apply font-display font-semibold text-4xl sm:text-5xl tracking-wide leading-tight mb-6 sm:mb-8}
 .btn{@apply inline-flex items-center gap-2 rounded-full bg-maroon text-ivory px-7 py-3 border border-gold font-medium tracking-wide shadow-lg;transition:transform .3s,box-shadow .3s}
 .btn:hover{transform:scale(1.04);box-shadow:0 0 24px #c5a05aaa}.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
 .arch{border:2px solid #c59a3d;border-radius:999px 999px 10px 10px;outline:1px solid #c5a05a;outline-offset:6px;box-shadow:0 24px 60px -16px rgba(53,6,26,.35),0 0 28px rgba(197,160,90,.24)}
 :focus-visible{outline:3px solid #c5a05a;outline-offset:3px}
 .petal{position:fixed;top:-20px;width:10px;height:14px;border-radius:80% 0;background:linear-gradient(135deg,#d9a5a5,#a8304c);z-index:30;opacity:.75;pointer-events:none;animation:fall 12s linear infinite}
@@ -15,7 +14,6 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 .frame{position:relative;border:1px solid #c5a05a;outline:1px solid #c5a05a;outline-offset:6px;box-shadow:0 20px 50px -18px rgba(42,8,20,.28)}
 .frame::before,.frame::after{content:'❦';position:absolute;color:#c5a05a;font-size:26px;line-height:1;pointer-events:none}
 .frame::before{top:8px;left:10px}.frame::after{bottom:8px;right:10px;transform:rotate(180deg)}
-.lux-card{box-shadow:0 26px 64px -18px rgba(32,5,16,.48),0 0 32px rgba(197,160,90,.22)}
 .spin{animation:spin 90s linear infinite}
 .dust{position:fixed;width:4px;height:4px;border-radius:50%;background:#e8c46a;box-shadow:0 0 8px 2px #c5a05a;pointer-events:none;animation:dust 9s ease-in-out infinite}
 @keyframes dust{0%,100%{opacity:0;transform:translateY(20px)}50%{opacity:.8;transform:translate(14px,-40px)}}
@@ -25,15 +23,32 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 .shimmer{background:linear-gradient(110deg,#701c32 32%,#b8893a 48%,#e8c87a 52%,#701c32 68%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.06em .18em .18em;margin-bottom:-.12em;animation:shine 6s ease-in-out infinite}
 .shimmer-gold{background:linear-gradient(110deg,#e8d6ac 38%,#fff7de 50%,#c5a05a 62%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
-.drop{position:absolute;top:-16px;width:9px;height:13px;border-radius:80% 0;animation:drop 8s linear infinite}
-@keyframes drop{to{top:100%;transform:translateX(30px) rotate(540deg)}}
-.bulb{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 12px 4px #ffc85a;animation:blink 1.6s ease-in-out infinite alternate}
-@keyframes blink{to{opacity:.2}}
-.swing{position:absolute;top:52px;transform-origin:top center;rotate:0deg;animation:swing 2.4s ease-in-out infinite alternate}
-@keyframes swing{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
-.boom{position:absolute;width:4px;height:4px;animation:boom 2.8s ease-out infinite;opacity:0}
-.boom i{position:absolute;width:3px;height:14px;border-radius:2px;background:#ffd978;box-shadow:0 0 8px #ffb347}
-@keyframes boom{0%{transform:scale(.1);opacity:0}15%{opacity:1}70%,100%{transform:scale(1.3);opacity:0}}
 .flame{animation:flame .9s ease-in-out infinite alternate}
 @keyframes flame{to{filter:drop-shadow(0 0 14px #ffb347);transform:scale(1.08)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal,.dust,.drop,.boom{display:none}.spin,.bars i,.shimmer,.shimmer-gold,.bulb,.swing,.flame{animation:none}.btn{transition:none}}
+/* ---------- Event cards (ported from wedding-invitation-2) ---------- */
+/* cream version: line art uses a deeper gold, accents are darkened so pale colours stay visible */
+.events-sec{--gold:#b08a3e;font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.55}
+.events-sec .draw path,.events-sec .draw circle,.events-sec .draw line,.events-sec .draw ellipse{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.events-sec .play .draw path,.events-sec .play .draw circle,.events-sec .play .draw line,.events-sec .play .draw ellipse{animation:ev-draw 1.3s ease forwards;animation-delay:var(--d,0s)}
+@keyframes ev-draw{to{stroke-dashoffset:0}}
+@keyframes ev-fade{to{opacity:1}}
+.ev{contain:layout style}
+.ev.flip .art{transform:scaleX(-1)}
+.ev .body{padding:0 19% 6px}
+.ev .body::before{content:"";position:absolute;top:-40px;bottom:-40px;left:15.6%;right:15.6%;z-index:-1;background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--ev) 22%,transparent),transparent 70%)}
+.ev .pillar{position:absolute;top:0;bottom:0;width:4.45%;border-left:1.3px solid var(--gold);border-right:1.3px solid var(--gold)}
+.ev .pillar.l{left:11.1%}.ev .pillar.r{right:11.1%}
+.ev .pillar::before,.ev .pillar::after{content:"";position:absolute;left:-1px;right:-1px;height:5px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
+.ev .pillar::before{top:18%}.ev .pillar::after{top:62%}
+.ev{--ev-ink:color-mix(in srgb,var(--ev) 62%,#3a1a12)}
+.ev .ico path,.ev .ico circle,.ev .ico line,.ev .ico ellipse{stroke:var(--ev-ink);stroke-width:1.7}.ev .art .f{stroke:none!important;opacity:0}
+.ev.play .art .f{animation:ev-fade .9s ease 1.3s forwards!important}
+.ev .art .pkart{fill:#c49a45}
+.ev .art .diya{fill:var(--ev)}
+.ev .sway{transform-box:fill-box;transform-origin:50% 100%;animation:ev-sway 3.8s ease-in-out infinite}
+@keyframes ev-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+.ev h3{font-size:2.2rem;line-height:1.05}
+@media(max-width:420px){.ev h3{font-size:1.95rem}.ev .body{padding:0 18% 6px}}
+@media(max-width:360px){.ev h3{font-size:1.72rem}.ev .body{padding:0 16.5% 6px}.ev .place{font-size:.9rem}.ev .ev-btn{padding:8px 12px;font-size:.64rem}}
+@media(prefers-reduced-motion:reduce){.events-sec .draw path,.events-sec .draw circle,.events-sec .draw line,.events-sec .draw ellipse{stroke-dashoffset:0;animation:none!important}.ev .art .f{opacity:1;animation:none!important}.ev .sway{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal,.dust{display:none}.spin,.bars i,.shimmer,.shimmer-gold,.flame{animation:none}.btn{transition:none}}

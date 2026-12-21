@@ -9,10 +9,8 @@ import {Ambient} from './components/Deco'
 import HeroSection,{CountdownBand} from './components/HeroSection'
 import FamilySection from './components/FamilySection'
 import StorySection from './components/StorySection'
-import EventTimeline from './components/EventTimeline'
+import EventsSection from './components/EventsSection'
 import VenueSection from './components/VenueSection'
-import VideoSection from './components/VideoSection'
-import PhotoGallery from './components/PhotoGallery'
 import RSVPSection from './components/RSVPSection'
 import FooterSection from './components/FooterSection'
 import MusicController from './components/MusicController'
@@ -30,11 +28,9 @@ function App(){
         <CountdownBand/>
         <FamilySection/>
         <StorySection/>
-        <EventTimeline/>
+        <EventsSection/>
         <VenueSection/>
-        <VideoSection/>
-        <PhotoGallery/>
-        <RSVPSection/>
+        <div className="paper"><RSVPSection/></div>
       </main>
       <FooterSection/>
       <MusicController/>

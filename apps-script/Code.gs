@@ -1,0 +1,132 @@
+/**
+ * Wedding RSVP backend — Google Apps Script bound to a Google Sheet.
+ *
+ * Each RSVP becomes one row in the "RSVPs" tab. Aadhaar files are saved to a
+ * private Drive folder as <ID>_1.jpg, <ID>_2.pdf, ... where ID is the number in
+ * the sheet's first column. The ID is assigned once and never changes, so
+ * sorting/filtering/deleting rows never breaks the link between a row and its files.
+ *
+ * Setup: see SETUP.md in this folder.
+ */
+
+const SHEET_NAME = 'RSVPs';
+const FOLDER_NAME = 'Wedding RSVP – Aadhaar (private)';
+const MAX_GUESTS = 3;
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const ALLOWED_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
+const HEADERS = [
+  'ID', 'Submitted', 'Name', 'Phone', 'Attendance', 'Guests',
+  'Driver accommodation', 'Message', 'Aadhaar files',
+];
+
+function doPost(e) {
+  try {
+    const data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    const rsvp = validate(data);
+
+    // Hand out the next ID under a lock so two guests submitting at once never share one
+    const lock = LockService.getScriptLock();
+    lock.waitLock(30000);
+    let id;
+    try {
+      const props = PropertiesService.getScriptProperties();
+      id = Number(props.getProperty('nextId') || '1');
+      props.setProperty('nextId', String(id + 1));
+    } finally {
+      lock.releaseLock();
+    }
+
+    const folder = getFolder();
+    const links = rsvp.files.map(function (f, i) {
+      const blob = Utilities.newBlob(f.bytes, f.type, id + '_' + (i + 1) + '.' + ALLOWED_TYPES[f.type]);
+      return folder.createFile(blob).getUrl();
+    });
+
+    getSheet().appendRow([
+      id, new Date(), rsvp.name, "'" + rsvp.phone, rsvp.attending, rsvp.guests,
+      rsvp.driverAccommodation, rsvp.message, links.join('\n'),
+    ]);
+
+    return json({ ok: true, id: id });
+  } catch (err) {
+    return json({ ok: false, error: err && err.userMessage ? err.message : 'Your RSVP could not be saved. Please try again.' });
+  }
+}
+
+// Visiting the URL in a browser just confirms the script is live (shares nothing).
+function doGet() {
+  return json({ ok: true, status: 'RSVP endpoint is running' });
+}
+
+function validate(d) {
+  const fail = function (msg) { const e = new Error(msg); e.userMessage = true; throw e; };
+  const name = String(d.name || '').trim();
+  const phone = String(d.phone || '').trim();
+  const attending = String(d.attending || '').trim();
+  const message = String(d.message || '').trim().slice(0, 1000);
+  const digits = phone.replace(/\D/g, '');
+
+  if (!name || name.length > 120) fail('Please enter your name.');
+  if (digits.length < 10 || digits.length > 15) fail('Enter a valid phone number with 10 to 15 digits.');
+  if (attending !== 'Joyfully attending' && attending !== 'Unable to attend') fail('Please choose your attendance.');
+
+  const isAttending = attending === 'Joyfully attending';
+  const guests = isAttending ? Number(d.guests) : 0;
+  if (isAttending && (!Number.isInteger(guests) || guests < 1 || guests > MAX_GUESTS)) {
+    fail('Guests attending must be between 1 and ' + MAX_GUESTS + '.');
+  }
+
+  const raw = isAttending && Array.isArray(d.aadhaar) ? d.aadhaar : [];
+  if (isAttending && raw.length !== guests) fail('Aadhaar details are missing for some guests.');
+  const files = raw.map(function (f) {
+    if (!f || !ALLOWED_TYPES[f.type] || typeof f.data !== 'string') fail('Aadhaar files must be JPG, PNG or PDF.');
+    const bytes = Utilities.base64Decode(f.data);
+    if (bytes.length > MAX_FILE_BYTES) fail('Each Aadhaar file must be under 5 MB.');
+    return { type: f.type, bytes: bytes };
+  });
+
+  return {
+    name: name,
+    phone: phone,
+    attending: attending,
+    guests: guests,
+    driverAccommodation: isAttending && d.driverAccommodation === 'Yes' ? 'Yes' : 'No',
+    message: message,
+    files: files,
+  };
+}
+
+function getSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(HEADERS);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+  }
+  return sheet;
+}
+
+// Private folder in the owner's Drive, created on first use. Never shared.
+function getFolder() {
+  const props = PropertiesService.getScriptProperties();
+  const savedId = props.getProperty('folderId');
+  if (savedId) {
+    try { return DriveApp.getFolderById(savedId); } catch (e) { /* deleted — make a new one */ }
+  }
+  const folder = DriveApp.createFolder(FOLDER_NAME);
+  props.setProperty('folderId', folder.getId());
+  return folder;
+}
+
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Run once from the editor (▶ Run → setup) to create the sheet tab and Drive folder and grant permissions. */
+function setup() {
+  getSheet();
+  const folder = getFolder();
+  Logger.log('Ready. Aadhaar folder: ' + folder.getUrl());
+}
