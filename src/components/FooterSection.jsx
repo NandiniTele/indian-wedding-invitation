@@ -2,6 +2,7 @@ import {motion} from 'framer-motion'
 import c from '../weddingConfig'
 import {Mandala,Divider,Reveal,Toran} from './Deco'
 import {Diyas} from './Effects'
+import {Instagram} from 'lucide-react'
 
 export default function FooterSection(){
   return <footer className="velvet text-center overflow-hidden">
@@ -16,7 +17,19 @@ export default function FooterSection(){
         <Divider dark/>
         <p className="font-display font-semibold text-2xl sm:text-3xl tracking-wider text-champagne mt-2">{c.dateText}</p>
         <p className="text-gold text-3xl mt-4" aria-hidden="true">❀ ❦ ❀</p>
-        <Diyas/>      </Reveal>
+        <Diyas/>
+        {c.instagram&&(
+          <a
+            href={`https://www.instagram.com/${c.instagram}/`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 mt-10 text-champagne hover:text-ivory [filter:drop-shadow(0_0_6px_rgba(232,214,172,0.75))_drop-shadow(0_2px_16px_rgba(232,214,172,0.45))] transition-colors font-display text-xl tracking-wide leading-none"
+          >
+            <Instagram size={24} strokeWidth={1.6} className="block flex-none" aria-hidden="true"/>
+            {/* leading-none + small lift: Cormorant's tall line box otherwise makes the text sit low */}
+            <span className="block leading-none -translate-y-[2px]">@{c.instagram}</span>
+          </a>
+        )}      </Reveal>
     </div>
   </footer>
 }

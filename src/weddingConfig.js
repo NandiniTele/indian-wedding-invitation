@@ -120,6 +120,7 @@ export default {
     mapQuery: 'Trinantara Resort and Spa, Khempur Gebua Village, Jim Corbett, Khempur, Uttarakhand 244715',
     mapZoom: 9, // embedded map zoom: lower = further out (about 10 = region, 15 = streets)
   },
+  instagram: 'vaibhavandsrishti', // shown at the bottom of the page; '' hides it
   music: 'music.mp3', // Gallan Do (Rangle Sardar, Hargun Kaur), in public/; empty plays a soft built-in melody
   // WhatsApp / social link preview (Open Graph). Ported from wedding-invitation-2.
   share: {
