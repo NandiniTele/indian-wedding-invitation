@@ -43,11 +43,15 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 /* Flower vine wrapped around each pillar. Card width = 100cqw, so the vine can run
    into the short pillar stub in the top artwork and down to the pedestal in the bottom one. */
 .ev{container-type:inline-size}
-/* top: up to the pillar capital (y168 in the top art); bottom: down to the pedestal base (y106) */
-.ev .vine{position:absolute;top:-11.9cqw;bottom:-29.4cqw;width:30px;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1s ease 1.3s}
+/* top: up to the pillar capital (y168 in the top art); bottom: down to the pedestal base
+   (y106 in the bottom art, which is shown from y52, so 54 units = 15cqw below the body) */
+.ev .vine{position:absolute;top:-11.9cqw;bottom:-15cqw;width:30px;overflow:hidden;pointer-events:none;
+  /* grows down the pillar from the top as the card draws itself */
+  clip-path:inset(0 0 100% 0);transition:clip-path 3s cubic-bezier(.45,0,.3,1) .7s}
 .ev .vine.l{left:calc(13.33% - 15px)}
 .ev .vine.r{right:calc(13.33% - 15px);transform:scaleX(-1)}
-.ev.play .vine{opacity:1}
+.ev.play .vine{clip-path:inset(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){.ev .vine{clip-path:none;transition:none}}
 .ev{--ev-ink:color-mix(in srgb,var(--ev) 62%,#3a1a12)}
 .ev .ico path,.ev .ico circle,.ev .ico line,.ev .ico ellipse{stroke:var(--ev-ink);stroke-width:1.7}.ev .art .f{stroke:none!important;opacity:0}
 .ev.play .art .f{animation:ev-fade .9s ease 1.3s forwards!important}

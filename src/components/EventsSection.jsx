@@ -163,7 +163,7 @@ function PaintedImage({ src, alt }) {
   )
 }
 
-// Per-event flower palette (echoing the PDF borders), used by the pillar vines and the hedge.
+// Per-event flower palette (echoing the PDF borders), used by the pillar vines.
 const PLANTS = {
   mehendi: { flower: 'rose', c1: '#e58aa5', c2: '#c4567a', leaf: '#6f8f3a', leaf2: '#55752b' }, // pink roses
   rings: { flower: 'blossom', c1: '#4a8ae0', c2: '#a9cdf5', leaf: '#5f8a45', leaf2: '#476e33' }, // blue blossoms
@@ -178,42 +178,11 @@ const HEDGE = [
   [178, 68, 86, 50], [240, 78, 68, 40], [278, 60, 100, 59], [16, 88, 52, 31], [292, 88, 52, 31],
 ]
 
-// Small seeded random generator, so each event gets its own (but stable) flower layout
-function seeded(str) {
-  let h = 2166136261
-  for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
-  return () => {
-    h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)
-    return ((h ^= h >>> 16) >>> 0) / 4294967296
-  }
-}
-
-function Hedge({ type, seed }) {
-  const p = PLANTS[type] || PLANTS.mandap
-  const rand = seeded(seed)
-  // Flowers go anywhere inside an ellipse that sits well within each bush's dome
-  // (centre 50%/66% of the bush, radii 34%/24%), so none poke out past the leaves.
-  const flowers = HEDGE.map(([x, y, w, h]) =>
-    Array.from({ length: 2 + Math.floor(rand() * 3) }, () => {
-      const a = rand() * Math.PI * 2
-      const d = Math.sqrt(rand()) // even spread across the ellipse, not bunched at the centre
-      return {
-        x: x + w * (0.5 + Math.cos(a) * d * 0.34),
-        y: y + h * (0.66 + Math.sin(a) * d * 0.24),
-        r: 3 + rand() * 2.6,
-      }
-    }),
-  )
+function Hedge() {
   return (
     <g className="f">
-      {/* each bush, then its own flowers, so bushes in front cover flowers of bushes behind */}
       {HEDGE.map(([x, y, w, h], i) => (
-        <g key={i}>
-          <use href="#bushSym" x={x} y={y} width={w} height={h} />
-          {flowers[i].map((f, j) => (
-            <Flower key={j} type={p.flower} x={f.x} y={f.y} r={f.r} c1={p.c1} c2={p.c2} />
-          ))}
-        </g>
+        <use key={i} href="#bushSym" x={x} y={y} width={w} height={h} />
       ))}
     </g>
   )
@@ -474,7 +443,7 @@ function EventCard({ event, flip }) {
       {/* Bottom pedestal, palms & bushes */}
       <svg
         className="art draw pointer-events-none relative z-[2] block h-auto w-full overflow-visible"
-        viewBox="0 0 360 120"
+        viewBox="0 52 360 68"
         aria-hidden="true"
       >
         <path d="M40 0 V96 M56 0 V96 M304 0 V96 M320 0 V96" pathLength="1" style={{ '--d': '0.05s' }} />
@@ -484,14 +453,15 @@ function EventCard({ event, flip }) {
 
       </svg>
 
-      {/* Flowering hedge across the base. Its own SVG (not ".draw"), so the flowers keep their
-          fills instead of being turned into gold outlines by the line-drawing styles. */}
+      {/* Hedge of bushes across the base, in its own SVG layered in front of the pillar vines.
+          Both bottom SVGs show only y52–120 of the 360×120 artwork, trimming the empty pillar
+          section below the "View on Map" button. */}
       <svg
         className="art pointer-events-none absolute bottom-0 left-0 z-[2] block h-auto w-full overflow-visible"
-        viewBox="0 0 360 120"
+        viewBox="0 52 360 68"
         aria-hidden="true"
       >
-        <Hedge type={event.icon} seed={event.name} />
+        <Hedge />
       </svg>
     </article>
   )
