@@ -179,7 +179,7 @@ const config = {
     // https:// link to show the preview image, so the image only appears once this is set
     // (or VITE_SITE_URL is set at build time, or the site is built on Vercel).
     siteUrl: 'https://www.vaibhavandsrishti.com',
-    image: 'og-image.jpg', // 1200×630 picture in public/; skipped if the file doesn't exist
+    image: 'og-image-bride.jpg', // 1200×630 picture in public/ for the bride page; skipped if the file doesn't exist
     imageAlt: 'Srishti & Vaibhav wedding invitation',
     // preview for <site>/groom-invite/ (names in the groom-first order)
     imageGroom: 'og-image-groom.jpg',

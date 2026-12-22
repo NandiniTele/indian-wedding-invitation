@@ -34,6 +34,10 @@ function socialTags() {
   const siteUrl = resolveSiteUrl();
   const imageFile = share.image ? path.resolve('public', share.image) : '';
   const hasImage = Boolean(imageFile && fs.existsSync(imageFile));
+  if (share.image && !hasImage) {
+    // a missing image silently drops the WhatsApp picture, so say so in the build output
+    console.warn(`\n⚠  WhatsApp preview image public/${share.image} not found, so previews will have no picture.\n`);
+  }
   // WhatsApp only fetches the preview image from an absolute https:// URL
   const imageUrl = siteUrl && hasImage ? `${siteUrl}/${share.image.replace(/^\/+/, '')}` : '';
   const alt = share.imageAlt || title;
@@ -132,8 +136,12 @@ function invitePages() {
         .replaceAll(esc(`${b} & ${g} Wedding Invite`), esc(`${g} & ${b} Wedding Invite`))
 ;
       if (share.imageAlt && share.imageAltGroom) groom = groom.replaceAll(esc(share.imageAlt), esc(share.imageAltGroom));
-      if (siteUrl && share.imageGroom && fs.existsSync(path.resolve('public', share.imageGroom)) && share.image) {
-        groom = groom.replaceAll(`${siteUrl}/${share.image}`, `${siteUrl}/${share.imageGroom}`);
+      if (siteUrl && share.imageGroom && share.image) {
+        if (fs.existsSync(path.resolve('public', share.imageGroom))) {
+          groom = groom.replaceAll(`${siteUrl}/${share.image}`, `${siteUrl}/${share.imageGroom}`);
+        } else {
+          console.warn(`\n⚠  Groom preview image public/${share.imageGroom} not found, so the groom page uses the bride's image.\n`);
+        }
       }
       write('groom-invite', groom);
 
