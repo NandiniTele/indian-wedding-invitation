@@ -17,15 +17,13 @@ export default {
   dateText: 'Tuesday, 2 February 2027',
   families: [
     {
-      title: "The bride's family",
+      side: 'Bride',
       parents: 'Smt. Ritika & Sh. Rajeev Sahni',
-      line: 'Grand D/o Late Smt. Kamlesh & Late Sh. Satish Chandra Sahni',
-    },
+      grandparents: 'Late Smt. Kamlesh & Late Sh. Satish Chandra Sahni',    },
     {
-      title: "The groom's family",
+      side: 'Groom',
       parents: 'Smt. Manju & Sh. Rajkumar Aggarwal',
-      line: 'Grand S/o Late Smt. Sumitra Devi & Late Sh. Laxmi Narayan Aggarwal',
-    },
+      grandparents: 'Late Smt. Sumitra Devi & Late Sh. Laxmi Narayan Aggarwal',    },
   ],
   story: [
     {

@@ -1,6 +1,6 @@
 // Event cards ported from wedding-invitation-2/src/components/CelebrationsSection.jsx
-// (peacock dome arch, line-art drawing animation), with per-event doodles, pillar vines
-// and a flowering hedge added on top. Styles live under
+// (peacock dome arch, line-art drawing animation), with per-event doodles and a
+// swaying forest of cypresses, palms and flowering branches added on top. Styles live under
 // "Event cards" in index.css; the SVG symbols they reference are in EventsDefs.jsx.
 import { useEffect, useId, useRef, useState } from 'react'
 import c from '../weddingConfig'
@@ -163,49 +163,163 @@ function PaintedImage({ src, alt }) {
   )
 }
 
-// Per-event flower palette (echoing the PDF borders), used by the pillar vines.
+// Per-event flower palette (echoing the PDF borders), used by the flowering branches.
+// Recreated from the PDF page borders: a large "hero" bloom, a smaller second flower, and
+// white jasmine-like fillers, on sage-green leaves.
 const PLANTS = {
-  mehendi: { flower: 'rose', c1: '#dee64c', c2: '#b3bd2a', leaf: '#6f8f3a', leaf2: '#55752b' }, // lime-green roses
-  rings: { flower: 'blossom', c1: '#4a8ae0', c2: '#a9cdf5', leaf: '#5f8a45', leaf2: '#476e33' }, // blue blossoms
-  haldi: { flower: 'marigold', c1: '#f39a1e', c2: '#ffcf40', leaf: '#5d8a32', leaf2: '#456c25' }, // marigolds
-  mandap: { flower: 'rose', c1: '#e58aa5', c2: '#c4567a', leaf: '#4f7d36', leaf2: '#3b6228' }, // light pink roses (was red '#d42a48' / '#9e1030')
+  mehendi: { hero: ['peony', '#f6b3c4', '#e07a99'], second: ['peony', '#f9c9d5', '#ec98b0'] }, // pink peonies
+  rings: { hero: ['lotus', '#3d7fe0', '#1d55b8'], second: ['blossom', '#5b95e6', '#a9cdf5'] }, // blue lotus
+  haldi: { hero: ['lotus', '#f7a332', '#e07812'], second: ['marigold', '#f39a1e', '#ffcf40'] }, // orange lotus + marigolds
+  mandap: { hero: ['cabbage', '#f5b3c0', '#de7b93'], second: ['bud', '#c8233f', '#c8233f'] }, // pink roses + red buds
+}
+const LEAF = '#7f9f5c'
+const LEAF2 = '#5d7f43'
+
+// Forest of Mughal cypresses and palms across the base of the card, drawn back to front.
+// [kind, centre x, height] in the 360×120 bottom artwork, all standing on the ground at y=119.
+// Tall trees stay at the sides (beside the pillars); the centre ones stay short so they
+// don't reach the "View on Map" button.
+const GROUND = 119
+const FOREST = [
+  ['palm', 14, 150], ['palm', 346, 150],
+  ['cypress', 48, 128], ['cypress', 312, 128],
+  ['palm', 92, 92], ['palm', 268, 92],
+  ['cypress', 74, 96], ['cypress', 286, 96],
+  ['cypress', 124, 64], ['cypress', 236, 64],
+  ['palm', 152, 58], ['palm', 208, 58],
+  ['cypress', 180, 60],
+  ['cypress', 26, 70], ['cypress', 334, 70],
+  ['cypress', 104, 50], ['cypress', 256, 50],
+]
+const TREE_RATIO = { cypress: 50 / 160, palm: 118 / 167, branch: 118 / 167 }
+const BRANCH_TYPES = Object.keys(PLANTS)
+
+// Small seeded random generator: each event gets its own branch layout, stable across reloads
+function seeded(str) {
+  let h = 2166136261
+  for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)
+    return ((h ^= h >>> 16) >>> 0) / 4294967296
+  }
 }
 
-// Hedge of bushes of different sizes across the whole base of the card (x, y, w, h in the
-// 360×120 bottom artwork; each bush's base sits on the ground line near y=118).
-const HEDGE = [
-  [-18, 60, 100, 59], [54, 78, 68, 40], [98, 68, 86, 50], [150, 82, 62, 36],
-  [178, 68, 86, 50], [240, 78, 68, 40], [278, 60, 100, 59], [16, 88, 52, 31], [292, 88, 52, 31],
-]
+// Eight flowering branches scattered evenly across the card (one per slot, nudged a little so
+// it doesn't look gridded), two of each flower type. Each half of the card gets all four
+// colours and neighbours never share a colour; the colour order and nudges vary per event.
+// Heights follow the forest's valley shape, staying short near the centre (below the map button).
+function forestFor(seed) {
+  const rand = seeded(seed)
+  const order = [...BRANCH_TYPES].sort(() => rand() - 0.5) // e.g. [a, b, c, d]
+  const types = [...order, order[2], order[3], order[0], order[1]] // a b c d | c d a b
+  const branches = types.map((t, i) => {
+    const x = 20 + i * (320 / 7) + (rand() - 0.5) * 14
+    const edge = Math.abs(x - 180) / 180 // 0 at the centre, 1 at the card edge
+    const h = 42 + edge * 48 + (rand() - 0.5) * 10
+    return [`branch-${t}`, x, h]
+  })
+  // draw tallest first so shorter plants sit in front of taller ones
+  return [...FOREST, ...branches].sort((a, b) => b[2] - a[2])
+}
 
-function Hedge() {
+function Forest({ seed }) {
   return (
     <g className="f">
-      {HEDGE.map(([x, y, w, h], i) => (
-        <use key={i} href="#bushSym" x={x} y={y} width={w} height={h} />
-      ))}
+      {forestFor(seed).map(([kind, cx, h], i) => {
+        const isBranch = kind.startsWith('branch-')
+        const w = h * TREE_RATIO[isBranch ? 'branch' : kind]
+        return (
+          // each tree sways on its own timing so the forest doesn't move in lockstep
+          <g key={i} className="sway" style={{ animationDuration: `${3.4 + (i % 5) * 0.45}s`, animationDelay: `${-i * 0.7}s` }}>
+            <use href={isBranch ? `#${kind}` : `#${kind}Sym`} x={cx - w / 2} y={GROUND - h} width={w} height={h} />
+          </g>
+        )
+      })}
     </g>
   )
 }
 
-const VINE_LEAVES = [[23, 7, 55], [27, 21, -25], [19, 29, 35], [7, 39, -55], [3, 53, 25], [11, 61, -35]]
-const VINE_FLOWERS = [[25, 14, 3.8], [5, 46, 3.8], [13, 26, 2.2], [17, 57, 2.2]]
-
-// Flower vine running up a pillar (fills its box with the repeating vine-<type> pattern)
-function Vine({ type, side }) {
-  const id = PLANTS[type] ? type : 'mandap'
-  return (
-    // The <span> stretches top-to-bottom; an absolutely positioned <svg> on its own would not
-    // (it keeps a default 150px height), which cut the vine short.
-    <span className={`vine ${side}`} aria-hidden="true">
-      <svg className="block h-full w-full">
-        <rect width="100%" height="100%" fill={`url(#vine-${id})`} />
-      </svg>
-    </span>
-  )
-}
+// Flowering branch (118×167 box, ground at y=164) in each event's flowers, placed in the forest
+const BRANCH_STEMS = [
+  'M59 164 C58 130 52 100 54 62 C55 46 50 34 46 22',
+  'M57 122 C44 110 30 102 20 86',
+  'M58 102 C70 90 82 80 92 66',
+  'M56 142 C44 138 36 130 30 118',
+  'M55 80 C62 70 66 60 66 48',
+]
+const BRANCH_LEAVES = [
+  [52, 142, -40], [63, 130, 35], [48, 110, -30], [66, 96, 40], [50, 78, -35], [61, 64, 30],
+  [38, 104, -60], [80, 80, 50], [28, 96, -50], [42, 126, -70], [72, 88, 20], [49, 44, -25],
+]
+// [x, y, radius, role]; role picks the hero bloom, the second flower or a jasmine filler
+const BRANCH_FLOWERS = [
+  [46, 22, 11, 'hero'], [20, 86, 10, 'hero'], [92, 66, 10, 'hero'],
+  [30, 118, 7, 'second'], [66, 48, 7, 'second'], [74, 104, 6, 'second'],
+  [40, 60, 4, 'filler'], [62, 120, 4, 'filler'], [34, 72, 3.4, 'filler'], [80, 90, 3.4, 'filler'],
+  [56, 36, 3.2, 'filler'], [24, 104, 3.2, 'filler'], [84, 76, 3, 'filler'], [10, 92, 3, 'filler'],
+]
 
 function Flower({ type, x, y, r, c1, c2 }) {
+  if (type === 'peony')
+    // layered five-petal bloom with a golden centre (PDF Mehendi border)
+    return (
+      <g transform={`translate(${x} ${y})`}>
+        {[0, 72, 144, 216, 288].map((a) => (
+          <ellipse key={a} cx={r * 0.5} rx={r * 0.56} ry={r * 0.46} transform={`rotate(${a - 90})`} fill={c1} stroke={c2} strokeWidth="0.5" />
+        ))}
+        {[36, 108, 180, 252, 324].map((a) => (
+          <ellipse key={a} cx={r * 0.3} rx={r * 0.34} ry={r * 0.28} transform={`rotate(${a - 90})`} fill={c2} opacity="0.85" />
+        ))}
+        <circle r={r * 0.22} fill="#f2c94c" />
+        {[0, 60, 120, 180, 240, 300].map((a) => (
+          <circle key={a} cx={r * 0.3} r={r * 0.06} transform={`rotate(${a})`} fill="#c98a1a" />
+        ))}
+      </g>
+    )
+  if (type === 'lotus')
+    // cup-shaped lotus with pointed petals (PDF Engagement / Haldi borders)
+    return (
+      <g transform={`translate(${x} ${y + r * 0.45})`}>
+        {[-62, 62].map((a) => (
+          <path key={a} d={`M0 0 C${r * 0.32} ${-r * 0.35} ${r * 0.24} ${-r * 0.8} 0 ${-r} C${-r * 0.24} ${-r * 0.8} ${-r * 0.32} ${-r * 0.35} 0 0Z`} transform={`rotate(${a})`} fill={c2} />
+        ))}
+        {[-32, 32].map((a) => (
+          <path key={a} d={`M0 0 C${r * 0.36} ${-r * 0.4} ${r * 0.26} ${-r * 0.95} 0 ${-r * 1.15} C${-r * 0.26} ${-r * 0.95} ${-r * 0.36} ${-r * 0.4} 0 0Z`} transform={`rotate(${a})`} fill={c1} stroke={c2} strokeWidth="0.5" />
+        ))}
+        <path d={`M0 0 C${r * 0.4} ${-r * 0.45} ${r * 0.28} ${-r * 1.05} 0 ${-r * 1.3} C${-r * 0.28} ${-r * 1.05} ${-r * 0.4} ${-r * 0.45} 0 0Z`} fill={c1} stroke={c2} strokeWidth="0.5" />
+        <path d={`M${-r * 0.55} ${r * 0.05} Q0 ${r * 0.32} ${r * 0.55} ${r * 0.05}`} fill="none" stroke="#5d7f43" strokeWidth={r * 0.14} strokeLinecap="round" />
+      </g>
+    )
+  if (type === 'cabbage')
+    // full garden rose with swirled petals (PDF Wedding border)
+    return (
+      <g transform={`translate(${x} ${y})`}>
+        {[0, 60, 120, 180, 240, 300].map((a) => (
+          <circle key={a} cx={r * 0.55} r={r * 0.5} transform={`rotate(${a})`} fill={c1} stroke={c2} strokeWidth="0.4" />
+        ))}
+        <circle r={r * 0.68} fill={c2} />
+        <circle r={r * 0.5} fill={c1} />
+        <path d={`M${-r * 0.3} ${r * 0.05} a${r * 0.3} ${r * 0.3} 0 1 1 ${r * 0.36} ${r * 0.24} M${-r * 0.12} 0 a${r * 0.14} ${r * 0.14} 0 1 1 ${r * 0.16} ${r * 0.1}`} fill="none" stroke={c2} strokeWidth={Math.max(0.7, r * 0.1)} strokeLinecap="round" />
+      </g>
+    )
+  if (type === 'bud')
+    // small rosebud with green sepals
+    return (
+      <g transform={`translate(${x} ${y})`}>
+        <path d={`M0 ${-r} C${r * 0.8} ${-r * 0.5} ${r * 0.7} ${r * 0.5} 0 ${r * 0.6} C${-r * 0.7} ${r * 0.5} ${-r * 0.8} ${-r * 0.5} 0 ${-r}Z`} fill={c1} />
+        <path d={`M${-r * 0.5} ${r * 0.3} L0 ${r * 0.9} L${r * 0.5} ${r * 0.3}`} fill="#5d7f43" />
+      </g>
+    )
+  if (type === 'jasmine')
+    // small white filler blossom with a yellow centre (in every PDF border)
+    return (
+      <g transform={`translate(${x} ${y})`}>
+        {[0, 72, 144, 216, 288].map((a) => (
+          <ellipse key={a} cx={r * 0.55} rx={r * 0.55} ry={r * 0.32} transform={`rotate(${a - 90})`} fill="#fffaf0" stroke="#e3d3b0" strokeWidth="0.4" />
+        ))}
+        <circle r={r * 0.26} fill="#f2c94c" />
+      </g>
+    )
   if (type === 'marigold')
     return (
       <g transform={`translate(${x} ${y})`}>
@@ -234,22 +348,25 @@ function Flower({ type, x, y, r, c1, c2 }) {
   )
 }
 
-// Vine patterns, rendered once per section and referenced by each pillar's vine.
+// One flowering-branch <symbol> per event type, rendered once per section and used by the forest.
 function PlantDefs() {
   return (
     <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden" width="0" height="0">
       <defs>
-        {/* Vine tile (30×64 px) that repeats down each pillar, winding left-right around it */}
         {Object.entries(PLANTS).map(([type, p]) => (
-          <pattern key={type} id={`vine-${type}`} patternUnits="userSpaceOnUse" width="30" height="64">
-            <path d="M15 0 C29 10 29 22 15 32 C1 42 1 54 15 64" fill="none" stroke={p.leaf2} strokeWidth="1.5" strokeLinecap="round" />
-            {VINE_LEAVES.map(([x, y, a], i) => (
-              <ellipse key={i} cx={x} cy={y} rx="4.6" ry="2.1" transform={`rotate(${a} ${x} ${y})`} fill={i % 2 ? p.leaf : p.leaf2} />
+          <symbol key={type} id={`branch-${type}`} viewBox="0 0 118 167" overflow="visible">
+            {BRANCH_STEMS.map((d, i) => (
+              <path key={i} d={d} fill="none" stroke={LEAF2} strokeWidth={i ? 1.6 : 2.4} strokeLinecap="round" />
             ))}
-            {VINE_FLOWERS.map(([x, y, r], i) => (
-              <Flower key={i} type={p.flower} x={x} y={y} r={r} c1={p.c1} c2={p.c2} />
+            {BRANCH_LEAVES.map(([x, y, a], i) => (
+              <ellipse key={i} cx={x} cy={y} rx="7" ry="3.2" transform={`rotate(${a} ${x} ${y})`} fill={i % 2 ? LEAF : LEAF2} />
             ))}
-          </pattern>
+            {/* fillers first, so the bigger blooms sit on top of them */}
+            {[...BRANCH_FLOWERS].sort((a, b) => a[2] - b[2]).map(([x, y, r, role], i) => {
+              const [kind, c1, c2] = role === 'filler' ? ['jasmine'] : p[role]
+              return <Flower key={i} type={kind} x={x} y={y} r={r} c1={c1} c2={c2} />
+            })}
+          </symbol>
         ))}
       </defs>
     </svg>
@@ -385,12 +502,10 @@ function EventCard({ event, flip }) {
       </svg>
 
       {/* Details between the twin pillars */}
-      {/* Layering: top art (peacocks) and bottom art (plants, bushes) z-2 sit in front of the body + pillar vines z-1 */}
+      {/* Layering: top art (peacocks) and bottom art (forest) z-2 sit in front of the body z-1 */}
       <div className="body relative z-[1] grid justify-items-center gap-[3px] text-center">
         <span className="pillar l" aria-hidden="true" />
         <span className="pillar r" aria-hidden="true" />
-        <Vine type={event.icon} side="l" />
-        <Vine type={event.icon} side="r" />
 
         <EventIcon type={event.icon} />
 
@@ -453,7 +568,8 @@ function EventCard({ event, flip }) {
 
       </svg>
 
-      {/* Hedge of bushes across the base, in its own SVG layered in front of the pillar vines.
+      {/* Forest of cypresses, palms and flowering branches across the base, in its own SVG
+          (not ".draw", so the flowers keep their fills).
           Both bottom SVGs show only y52–120 of the 360×120 artwork, trimming the empty pillar
           section below the "View on Map" button. */}
       <svg
@@ -461,7 +577,7 @@ function EventCard({ event, flip }) {
         viewBox="0 52 360 68"
         aria-hidden="true"
       >
-        <Hedge />
+        <Forest seed={event.name} />
       </svg>
     </article>
   )
