@@ -36,7 +36,10 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 .ev{contain:layout style}
 .ev.flip .art{transform:scaleX(-1)}
 .ev .body{padding:0 19% 6px}
-.ev .body::before{content:"";position:absolute;top:-40px;bottom:-40px;left:15.6%;right:15.6%;z-index:-1;background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--ev) 22%,transparent),transparent 70%)}
+/* Top glow starts exactly at the platform's bottom line (y168 in the 360-wide top artwork,
+   43 units above the body = 11.95% of the card width; card width = 100cqw) */
+.ev{container-type:inline-size}
+.ev .body::before{content:"";position:absolute;top:-11.95cqw;bottom:-40px;left:15.6%;right:15.6%;z-index:-1;background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--wash) 45%,transparent),transparent 70%)}
 .ev .pillar{position:absolute;top:0;bottom:0;width:4.45%;border-left:1.3px solid var(--gold);border-right:1.3px solid var(--gold)}
 .ev .pillar.l{left:11.1%}.ev .pillar.r{right:11.1%}
 .ev .pillar::before,.ev .pillar::after{content:"";position:absolute;left:-1px;right:-1px;height:5px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
@@ -45,12 +48,31 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 .ev .ico path,.ev .ico circle,.ev .ico line,.ev .ico ellipse{stroke:var(--ev-ink);stroke-width:1.7}.ev .art .f{stroke:none!important;opacity:0}
 .ev.play .art .f{animation:ev-fade .9s ease 1.3s forwards!important}
 .ev .art .pkart{fill:#c49a45}
-.ev .art .diya{fill:var(--ev)}
+.ev .art .diya{fill:var(--wash)}
 /* Forest trees swing from their base, each on its own timing (set inline per tree) */
 .ev .sway{transform-box:fill-box;transform-origin:50% 100%;animation:ev-sway 3.8s ease-in-out infinite;will-change:transform}
 @keyframes ev-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @media(prefers-reduced-motion:reduce){.ev .sway{animation:none}}
 .ev h3{font-size:2.2rem;line-height:1.05}
+/* Painted flora: watercolour wash + corner clusters + centre ornament, revealed as the card draws */
+.ev .flora-wash{position:absolute;inset-inline:0;bottom:0;height:42%;z-index:0;pointer-events:none;
+  background:radial-gradient(130% 100% at 50% 100%,color-mix(in srgb,var(--wash) 75%,transparent) 0%,color-mix(in srgb,var(--wash) 35%,transparent) 45%,transparent 75%);
+  /* fade out towards both sides too, so the wash has no hard edge at the card's sides */
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);
+  opacity:0;transition:opacity 2.4s ease}
+/* Corner clusters hug the pillar bases: the image's vertical stem lines up with the pillar
+   (pillars sit at 11.1–15.6% from each side) and its base rests on the card's bottom line.
+   Origin is the bottom centre so the mirrored right copy flips in place, not outside the card. */
+.ev .flora-corner{position:absolute;bottom:0;width:37.5%;height:auto;opacity:0;transform-origin:50% 100%;transition:opacity 2.2s ease .3s,transform 2.4s cubic-bezier(.2,.7,.2,1) .3s}
+.ev .flora-corner.l{left:9%;transform:scale(.8)}
+.ev .flora-corner.r{right:9%;transform:scaleX(-1) scale(.8)}
+.ev .flora-center{position:absolute;bottom:0;left:50%;width:46%;height:auto;opacity:0;transform:translate(-50%,10px);transition:opacity 2s ease .9s,transform 2s ease .9s}
+/* revealed by the flora layer's own scroll trigger (.shown), not the card's */
+.ev .flora-wash.shown{opacity:1}
+.ev .flora.shown .flora-corner.l{opacity:1;transform:none}
+.ev .flora.shown .flora-corner.r{opacity:1;transform:scaleX(-1)}
+.ev .flora.shown .flora-center{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.ev .flora-wash,.ev .flora-corner,.ev .flora-center{transition:none}}
 /* Rotating mandala behind each card's details */
 .ev .ev-spin{animation:ev-spin 40s linear infinite paused}
 .ev.inview .ev-spin{animation-play-state:running}

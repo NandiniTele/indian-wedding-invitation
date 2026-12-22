@@ -68,6 +68,8 @@ export default {
   // venue: shown on the card; "View on Map" searches Google Maps for it
   //        (set mapHref to use an exact Google Maps link instead)
   // image: doodle in public/ painted in under the icon; titleColor: colour of the event name
+  // flora: { corner, center, wash } painted base images in public/events/flora/ (cards without
+  //        it still show the forest)
   // tagline: short bold-italic line under the venue
   // Use '\n' inside time/venue/tagline to force a line break.
   events: [
@@ -76,6 +78,8 @@ export default {
       icon: 'mehendi',
       image: 'events/mehendi.webp',
       titleColor: '#566a30',
+      // painted base (replaces the forest): corner cluster, centre ornament, watercolour wash
+      flora: { corner: 'events/flora/mehendi-corner.webp', center: 'events/flora/mehendi-center.webp', wash: '#b9cf9c' },
       accent: '#9fd27a',
       date: '2027-02-01',
       time: '1:00 PM',
@@ -88,6 +92,7 @@ export default {
       icon: 'rings',
       image: 'events/ring-ceremony.webp',
       titleColor: '#1278c6',
+      flora: { corner: 'events/flora/ring-ceremony-corner.webp', center: 'events/flora/ring-ceremony-center.webp', wash: '#a9c6ee' },
       accent: '#6fa8f0',
       date: '2027-02-01',
       time: '7:00 PM',
@@ -100,6 +105,7 @@ export default {
       icon: 'haldi',
       image: 'events/haldi.webp',
       titleColor: '#f0962a',
+      flora: { corner: 'events/flora/haldi-corner.webp', center: 'events/flora/haldi-center.webp', wash: '#f6d982' },
       accent: '#f5c933',
       date: '2027-02-02',
       time: '11:00 AM',
@@ -112,6 +118,7 @@ export default {
       icon: 'mandap',
       image: 'events/wedding.webp',
       titleColor: '#cc1638',
+      flora: { corner: 'events/flora/wedding-corner.webp', center: 'events/flora/wedding-center.webp', wash: '#f4b8c4' },
       accent: '#ff8a5c',
       date: '2027-02-02',
       time: '7:00 PM',

@@ -222,6 +222,45 @@ function forestFor(seed) {
   return [...FOREST, ...branches].sort((a, b) => b[2] - a[2])
 }
 
+// Painted base for a card (matching the PDF borders): a soft watercolour wash in the event's
+// colour behind the text, a flower cluster in each bottom corner (one image, mirrored for the
+// right) and a small arch ornament in the centre. Styles under "Painted flora" in index.css.
+function Flora({ flora }) {
+  // Own trigger: fades in when the bottom of the card (where the flowers are) scrolls into view,
+  // not when the top of the card does
+  const ref = useRef(null)
+  const [shown, setShown] = useState(() => typeof IntersectionObserver === 'undefined')
+  useEffect(() => {
+    if (shown) return
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.35 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [shown])
+
+  const cls = shown ? ' shown' : ''
+  return (
+    <>
+      {flora.wash && <div className={`flora-wash${cls}`} style={{ '--wash': flora.wash }} aria-hidden="true" />}
+      <div ref={ref} className={`flora pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[30%]${cls}`} aria-hidden="true">
+        {/* centre arch first, so the corner clusters sit in front of it */}
+        {flora.center && <img src={flora.center} alt="" className="flora-center" />}
+        <img src={flora.corner} alt="" className="flora-corner l" />
+        <img src={flora.corner} alt="" className="flora-corner r" />
+      </div>
+    </>
+  )
+}
+
 function Forest({ seed }) {
   return (
     <g className="f">
@@ -448,7 +487,12 @@ function EventCard({ event, flip }) {
   return (
     <article
       ref={cardRef}
-      style={{ '--ev': event.accent || '#ecd59a', '--title': event.titleColor || '#701c32' }}
+      style={{
+        '--ev': event.accent || '#ecd59a',
+        '--title': event.titleColor || '#701c32',
+        // the painted wash colour also tints the top glow and the diyas (see index.css)
+        '--wash': event.flora?.wash || event.accent || '#ecd59a',
+      }}
       className={`ev relative grid w-full min-w-0 max-w-[380px] grid-cols-[minmax(0,1fr)] ${flip ? 'flip' : ''} ${play ? 'play' : ''} ${inView ? 'inview' : ''}`}
     >
       {/* Top dome & peacock arch */}
@@ -572,13 +616,17 @@ function EventCard({ event, flip }) {
           (not ".draw", so the flowers keep their fills).
           Both bottom SVGs show only y52–120 of the 360×120 artwork, trimming the empty pillar
           section below the "View on Map" button. */}
-      <svg
-        className="art pointer-events-none absolute bottom-0 left-0 z-[2] block h-auto w-full overflow-visible"
-        viewBox="0 52 360 68"
-        aria-hidden="true"
-      >
-        <Forest seed={event.name} />
-      </svg>
+      {event.flora ? (
+        <Flora flora={event.flora} />
+      ) : (
+        <svg
+          className="art pointer-events-none absolute bottom-0 left-0 z-[2] block h-auto w-full overflow-visible"
+          viewBox="0 52 360 68"
+          aria-hidden="true"
+        >
+          <Forest seed={event.name} />
+        </svg>
+      )}
     </article>
   )
 }
