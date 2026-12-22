@@ -1,5 +1,6 @@
 // Event cards ported from wedding-invitation-2/src/components/CelebrationsSection.jsx
-// (peacock dome arch, line-art drawing animation, swaying palms). Styles live under
+// (peacock dome arch, line-art drawing animation), with per-event doodles, pillar vines
+// and a flowering hedge added on top. Styles live under
 // "Event cards" in index.css; the SVG symbols they reference are in EventsDefs.jsx.
 import { useEffect, useId, useRef, useState } from 'react'
 import c from '../weddingConfig'
@@ -162,28 +163,78 @@ function PaintedImage({ src, alt }) {
   )
 }
 
-// Flowering plant at each card's base, different per event (echoing the PDF borders).
-// Drawn in a 118×167 box with the ground at y=164 (same footprint the palm trees had).
+// Per-event flower palette (echoing the PDF borders), used by the pillar vines and the hedge.
 const PLANTS = {
-  mehendi: { flower: 'rose', c1: '#e58aa5', c2: '#c4567a', leaf: '#6f8f3a', leaf2: '#55752b' }, // pink rose vine
+  mehendi: { flower: 'rose', c1: '#e58aa5', c2: '#c4567a', leaf: '#6f8f3a', leaf2: '#55752b' }, // pink roses
   rings: { flower: 'blossom', c1: '#4a8ae0', c2: '#a9cdf5', leaf: '#5f8a45', leaf2: '#476e33' }, // blue blossoms
   haldi: { flower: 'marigold', c1: '#f39a1e', c2: '#ffcf40', leaf: '#5d8a32', leaf2: '#456c25' }, // marigolds
   mandap: { flower: 'rose', c1: '#d42a48', c2: '#9e1030', leaf: '#4f7d36', leaf2: '#3b6228' }, // red roses
 }
-const PLANT_STEMS = [
-  'M59 164 C58 130 52 100 54 62 C55 46 50 34 46 22',
-  'M57 122 C44 110 30 102 20 86',
-  'M58 102 C70 90 82 80 92 66',
-  'M56 142 C44 138 36 130 30 118',
-  'M55 80 C62 70 66 60 66 48',
+
+// Hedge of bushes of different sizes across the whole base of the card (x, y, w, h in the
+// 360×120 bottom artwork; each bush's base sits on the ground line near y=118).
+const HEDGE = [
+  [-18, 60, 100, 59], [54, 78, 68, 40], [98, 68, 86, 50], [150, 82, 62, 36],
+  [178, 68, 86, 50], [240, 78, 68, 40], [278, 60, 100, 59], [16, 88, 52, 31], [292, 88, 52, 31],
 ]
-const PLANT_LEAVES = [
-  [52, 142, -40], [63, 130, 35], [48, 110, -30], [66, 96, 40], [50, 78, -35], [61, 64, 30],
-  [38, 104, -60], [80, 80, 50], [28, 96, -50], [42, 126, -70], [72, 88, 20], [49, 44, -25],
-]
-const PLANT_FLOWERS = [
-  [46, 22, 10], [20, 86, 9], [92, 66, 9], [30, 118, 8], [66, 48, 8], [74, 104, 6], [40, 60, 6], [62, 120, 5],
-]
+
+// Small seeded random generator, so each event gets its own (but stable) flower layout
+function seeded(str) {
+  let h = 2166136261
+  for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)
+    return ((h ^= h >>> 16) >>> 0) / 4294967296
+  }
+}
+
+function Hedge({ type, seed }) {
+  const p = PLANTS[type] || PLANTS.mandap
+  const rand = seeded(seed)
+  // Flowers go anywhere inside an ellipse that sits well within each bush's dome
+  // (centre 50%/66% of the bush, radii 34%/24%), so none poke out past the leaves.
+  const flowers = HEDGE.map(([x, y, w, h]) =>
+    Array.from({ length: 2 + Math.floor(rand() * 3) }, () => {
+      const a = rand() * Math.PI * 2
+      const d = Math.sqrt(rand()) // even spread across the ellipse, not bunched at the centre
+      return {
+        x: x + w * (0.5 + Math.cos(a) * d * 0.34),
+        y: y + h * (0.66 + Math.sin(a) * d * 0.24),
+        r: 3 + rand() * 2.6,
+      }
+    }),
+  )
+  return (
+    <g className="f">
+      {/* each bush, then its own flowers, so bushes in front cover flowers of bushes behind */}
+      {HEDGE.map(([x, y, w, h], i) => (
+        <g key={i}>
+          <use href="#bushSym" x={x} y={y} width={w} height={h} />
+          {flowers[i].map((f, j) => (
+            <Flower key={j} type={p.flower} x={f.x} y={f.y} r={f.r} c1={p.c1} c2={p.c2} />
+          ))}
+        </g>
+      ))}
+    </g>
+  )
+}
+
+const VINE_LEAVES = [[23, 7, 55], [27, 21, -25], [19, 29, 35], [7, 39, -55], [3, 53, 25], [11, 61, -35]]
+const VINE_FLOWERS = [[25, 14, 3.8], [5, 46, 3.8], [13, 26, 2.2], [17, 57, 2.2]]
+
+// Flower vine running up a pillar (fills its box with the repeating vine-<type> pattern)
+function Vine({ type, side }) {
+  const id = PLANTS[type] ? type : 'mandap'
+  return (
+    // The <span> stretches top-to-bottom; an absolutely positioned <svg> on its own would not
+    // (it keeps a default 150px height), which cut the vine short.
+    <span className={`vine ${side}`} aria-hidden="true">
+      <svg className="block h-full w-full">
+        <rect width="100%" height="100%" fill={`url(#vine-${id})`} />
+      </svg>
+    </span>
+  )
+}
 
 function Flower({ type, x, y, r, c1, c2 }) {
   if (type === 'marigold')
@@ -214,40 +265,28 @@ function Flower({ type, x, y, r, c1, c2 }) {
   )
 }
 
-// One <symbol> per plant, rendered once per section. Cards reference them with <use>,
-// which keeps the card's line-drawing styles (.draw path …) from turning them into outlines.
+// Vine patterns, rendered once per section and referenced by each pillar's vine.
 function PlantDefs() {
   return (
     <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden" width="0" height="0">
       <defs>
+        {/* Vine tile (30×64 px) that repeats down each pillar, winding left-right around it */}
         {Object.entries(PLANTS).map(([type, p]) => (
-          <symbol key={type} id={`plant-${type}`} viewBox="0 0 118 167" overflow="visible">
-            {PLANT_STEMS.map((d, i) => (
-              <path key={i} d={d} fill="none" stroke={p.leaf2} strokeWidth={i ? 1.6 : 2.4} strokeLinecap="round" />
+          <pattern key={type} id={`vine-${type}`} patternUnits="userSpaceOnUse" width="30" height="64">
+            <path d="M15 0 C29 10 29 22 15 32 C1 42 1 54 15 64" fill="none" stroke={p.leaf2} strokeWidth="1.5" strokeLinecap="round" />
+            {VINE_LEAVES.map(([x, y, a], i) => (
+              <ellipse key={i} cx={x} cy={y} rx="4.6" ry="2.1" transform={`rotate(${a} ${x} ${y})`} fill={i % 2 ? p.leaf : p.leaf2} />
             ))}
-            {PLANT_LEAVES.map(([x, y, a], i) => (
-              <ellipse key={i} cx={x} cy={y} rx="7" ry="3.2" transform={`rotate(${a} ${x} ${y})`} fill={i % 2 ? p.leaf : p.leaf2} />
-            ))}
-            {PLANT_FLOWERS.map(([x, y, r], i) => (
+            {VINE_FLOWERS.map(([x, y, r], i) => (
               <Flower key={i} type={p.flower} x={x} y={y} r={r} c1={p.c1} c2={p.c2} />
             ))}
-          </symbol>
+          </pattern>
         ))}
       </defs>
     </svg>
   )
 }
 
-function Plant({ type, slow }) {
-  const id = PLANTS[type] ? type : 'mandap'
-  return (
-    <g className="f">
-      <g className={`sway${slow ? ' b' : ''}`}>
-        <use href={`#plant-${id}`} x="-30" y="-58" width="118" height="167" />
-      </g>
-    </g>
-  )
-}
 
 function Peacock({ transform, tailDur, headDur }) {
   return (
@@ -377,9 +416,12 @@ function EventCard({ event, flip }) {
       </svg>
 
       {/* Details between the twin pillars */}
+      {/* Layering: top art (peacocks) and bottom art (plants, bushes) z-2 sit in front of the body + pillar vines z-1 */}
       <div className="body relative z-[1] grid justify-items-center gap-[3px] text-center">
         <span className="pillar l" aria-hidden="true" />
         <span className="pillar r" aria-hidden="true" />
+        <Vine type={event.icon} side="l" />
+        <Vine type={event.icon} side="r" />
 
         <EventIcon type={event.icon} />
 
@@ -440,17 +482,16 @@ function EventCard({ event, flip }) {
         <path d="M6 114 H354" pathLength="1" style={{ '--d': '0.65s' }} />
         <path d="M40 118 H320" pathLength="1" style={{ '--d': '0.95s' }} />
 
-        <Plant type={event.icon} />
-        <g className="f">
-          <use href="#bushSym" x="-2" y="56" width="104" height="61" />
-        </g>
+      </svg>
 
-        <g transform="translate(360 0) scale(-1 1)">
-          <Plant type={event.icon} slow />
-          <g className="f">
-            <use href="#bushSym" x="-2" y="56" width="104" height="61" />
-          </g>
-        </g>
+      {/* Flowering hedge across the base. Its own SVG (not ".draw"), so the flowers keep their
+          fills instead of being turned into gold outlines by the line-drawing styles. */}
+      <svg
+        className="art pointer-events-none absolute bottom-0 left-0 z-[2] block h-auto w-full overflow-visible"
+        viewBox="0 0 360 120"
+        aria-hidden="true"
+      >
+        <Hedge type={event.icon} seed={event.name} />
       </svg>
     </article>
   )
