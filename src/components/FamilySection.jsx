@@ -56,13 +56,12 @@ export default function FamilySection(){
         </Reveal>
         {c.families.map((f,i)=>(
           <Reveal key={f.side} delay={.2*(i+1)}>
-            {i>0?<Divider/>:<div className="h-4"/>}
-            {f.grandparents&&<>
-              <h3 className="italic text-maroon/85">Grandparents of the {f.side}</h3>
-              <p className="text-[18px] mt-1 mb-4">{f.grandparents}</p>
-            </>}
-            <h3 className="italic text-maroon/85">Parents of the {f.side}</h3>
-            <p className="font-display text-3xl mt-1">{f.parents}</p>
+            {/* between the two families, the same "&" as between the names in the first section replaces the mandala */}
+            {i>0?<Divider center={<span className="font-display italic font-medium text-3xl sm:text-4xl md:text-5xl leading-none text-gold">&amp;</span>}/>:<div className="h-4"/>}
+            {/* one label per side, then grandparents' names, then parents' names */}
+            <h3 className="italic text-maroon/85">{f.grandparents?'Grandparents and Parents':'Parents'} of the {f.side}</h3>
+            {f.grandparents&&<p className="text-[18px] mt-2">{f.grandparents}</p>}
+            <p className="font-display text-3xl mt-2">{f.parents}</p>
           </Reveal>
         ))}
       </div>

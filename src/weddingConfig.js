@@ -59,8 +59,8 @@ export default {
   },
   // "With Best Compliments From" section (cream, after the itinerary)
   compliments: [
-    { side: 'Bride Side', names: 'Rahul Sahni, Kanika Sahni, Sahil Sahni & Rudransh Sahni' },
-    { side: 'Groom Side', names: 'Vishesh Aggarwal & Dhairya Gupta' },
+    { side: 'Bride’s Side', names: 'Rahul, Kanika, Sahil & Rudransh' },
+    { side: 'Groom’s Side', names: 'Vishesh & Dhairya' },
   ],
   story: [
     {
