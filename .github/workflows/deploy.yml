@@ -1,5 +1,5 @@
 # Temporary hosting on GitHub Pages: builds and publishes the site on every push to the
-# custom-event-backdrop branch (pushes to main no longer deploy).
+# srishtis/two-pages branch (pushes to other branches don't deploy).
 # Live at https://srishtisahni.github.io/wedding-invitation/
 # VITE_SITE_URL makes the WhatsApp preview point at this address instead of the
 # final domain (share.siteUrl). Delete this file once the site moves to www.vaibhavandsrishti.com.
@@ -7,7 +7,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [custom-event-backdrop]
+    branches: [srishtis/two-pages]
   workflow_dispatch:
 
 permissions:

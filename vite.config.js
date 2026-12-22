@@ -4,11 +4,12 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import c from './src/weddingConfig.js';
 
-const title = `${c.bride} & ${c.groom} | Wedding Invitation`;
-
 // ---- WhatsApp / Open Graph link preview (ported from wedding-invitation-2) ----
 const share = c.share || {};
 const firstName = (n) => String(n).split(' ')[0];
+
+// Browser tab title: "Srishti & Vaibhav" (the groom page swaps it, see invitePages below)
+const title = `${firstName(c.bride)} & ${firstName(c.groom)}`;
 
 // Live site address: VITE_SITE_URL > Vercel's deployment URL > share.siteUrl in weddingConfig.
 function resolveSiteUrl() {
@@ -120,7 +121,7 @@ function invitePages() {
       // groom: names in the other order, and its own preview image if there is one
       const b = firstName(c.bride);
       const g = firstName(c.groom);
-      const titleG = `${c.groom} & ${c.bride} | Wedding Invitation`;
+      const titleG = `${g} & ${b}`;
       const descG =
         share.description ||
         `Together with their families, ${g} & ${b} warmly invite you to celebrate their wedding · ${c.dateText}.`;

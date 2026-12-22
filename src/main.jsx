@@ -2,6 +2,7 @@ import React,{useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {MotionConfig} from 'framer-motion'
 import './index.css'
+import c from './weddingConfig'
 import {TapBurst} from './components/Effects'
 import InvitationOpening from './components/InvitationOpening'
 import ScrollTools from './components/ScrollTools'
@@ -47,5 +48,7 @@ function App(){
 if(!/\/(bride|groom)-invite(\/|\/index\.html)?$/.test(location.pathname)){
   location.replace(location.pathname.replace(/\/?(index\.html)?$/,'/')+'bride-invite/'+location.search+location.hash)
 }else{
+  // tab title in this page's order ("Srishti & Vaibhav" / "Vaibhav & Srishti"); also covers npm run dev
+  document.title=`${c.bride.split(' ')[0]} & ${c.groom.split(' ')[0]}`
   createRoot(document.getElementById('root')).render(<App/>)
 }
