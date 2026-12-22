@@ -42,4 +42,10 @@ function App(){
   </MotionConfig>
 }
 
-createRoot(document.getElementById('root')).render(<App/>)
+// The plain address goes to /bride-invite/ (the built site does this with a tiny redirect page;
+// this covers `npm run dev`, where the app itself is served at the plain address)
+if(!/\/(bride|groom)-invite(\/|\/index\.html)?$/.test(location.pathname)){
+  location.replace(location.pathname.replace(/\/?(index\.html)?$/,'/')+'bride-invite/'+location.search+location.hash)
+}else{
+  createRoot(document.getElementById('root')).render(<App/>)
+}

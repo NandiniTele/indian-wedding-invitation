@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import c from '../weddingConfig'
+import c, { side } from '../weddingConfig'
 import { Mandala } from './Deco'
 
 const box = 'transition focus:shadow-[0_0_18px_#c5a05a88] w-full mt-1 rounded-md border border-gold bg-white p-3'
@@ -115,6 +115,7 @@ export default function RSVPSection() {
       guests: isAttending ? guests : 0,
       driverAccommodation: isAttending && d.driver === 'on' ? 'Yes' : 'No',
       message: String(d.message || '').trim(),
+      invite: side === 'groom' ? 'Groom' : 'Bride', // which invite link the guest used
       aadhaar: isAttending ? files.slice(0, guests).map(({ type, data }) => ({ type, data })) : [],
     }
 

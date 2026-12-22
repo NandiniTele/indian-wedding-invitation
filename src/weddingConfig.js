@@ -1,4 +1,4 @@
-export default {
+const config = {
   bride: 'Srishti Sahni',
   groom: 'Vaibhav Aggarwal',
   // File names are case-sensitive once hosted (.JPG ≠ .jpg)
@@ -181,6 +181,9 @@ export default {
     siteUrl: 'https://www.vaibhavandsrishti.com',
     image: 'og-image.jpg', // 1200×630 picture in public/; skipped if the file doesn't exist
     imageAlt: 'Srishti & Vaibhav wedding invitation',
+    // preview for <site>/groom-invite/ (names in the groom-first order)
+    imageGroom: 'og-image-groom.jpg',
+    imageAltGroom: 'Vaibhav & Srishti wedding invitation',
     description: '', // empty = built automatically from names and date
   },
   rsvp: {
@@ -191,3 +194,49 @@ export default {
     aadhaarNote: 'Please upload a photo or PDF for hotel check-in.',
   },
 }
+
+// ---------------------------------------------------------------------------------------------
+// Two versions of the invitation from this one config:
+//   <site>/bride-invite/  (and <site>/)  bride's details first (as written above)
+//   <site>/groom-invite/                 groom's details first
+// The page works out which one it is from its address. Everything else is identical.
+// ---------------------------------------------------------------------------------------------
+const path = typeof window !== 'undefined' ? window.location.pathname : '/'
+const match = path.match(/^(.*\/)(bride|groom)-invite(\/|\/index\.html)?$/)
+
+/** 'bride' or 'groom': whose details come first on this page */
+export const side = match?.[2] === 'groom' ? 'groom' : 'bride'
+
+// Images and music are relative paths (e.g. "bride.JPG"). On /bride-invite/ and /groom-invite/ they
+// must still load from the site's root folder, so prefix them with that folder.
+const root = match ? match[1] : ''
+const asset = (p) => (p && !/^(https?:|data:|\/)/.test(p) ? root + p : p)
+
+function forPage(cfg) {
+  const out = {
+    ...cfg,
+    assetBase: root,
+    bridePhoto: asset(cfg.bridePhoto),
+    groomPhoto: asset(cfg.groomPhoto),
+    music: asset(cfg.music),
+    events: cfg.events.map((e) => ({
+      ...e,
+      image: asset(e.image),
+      flora: e.flora && { ...e.flora, corner: asset(e.flora.corner), center: asset(e.flora.center) },
+    })),
+  }
+  if (side !== 'groom') return out
+  // Groom's version: swap every bride/groom pair, so the groom (and his family) come first
+  return {
+    ...out,
+    bride: out.groom, groom: out.bride,
+    bridePhoto: out.groomPhoto, groomPhoto: out.bridePhoto,
+    brideLabel: out.groomLabel, groomLabel: out.brideLabel,
+    brideLine: out.groomLine, groomLine: out.brideLine,
+    brideFrame: out.groomFrame, groomFrame: out.brideFrame,
+    families: [...out.families].reverse(),
+    compliments: [...(out.compliments || [])].reverse(),
+  }
+}
+
+export default forPage(config)

@@ -16,7 +16,7 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'application/pdf': 'pdf' };
 const HEADERS = [
   'ID', 'Submitted', 'Name', 'Phone', 'Attendance', 'Guests',
-  'Driver accommodation', 'Message', 'Aadhaar files',
+  'Driver accommodation', 'Message', 'Aadhaar files', 'Invite',
 ];
 
 function doPost(e) {
@@ -44,7 +44,7 @@ function doPost(e) {
 
     getSheet().appendRow([
       id, new Date(), rsvp.name, "'" + rsvp.phone, rsvp.attending, rsvp.guests,
-      rsvp.driverAccommodation, rsvp.message, links.join('\n'),
+      rsvp.driverAccommodation, rsvp.message, links.join('\n'), rsvp.invite,
     ]);
 
     return json({ ok: true, id: id });
@@ -93,6 +93,8 @@ function validate(d) {
     driverAccommodation: isAttending && d.driverAccommodation === 'Yes' ? 'Yes' : 'No',
     message: message,
     files: files,
+    // which invite link was used (bride's or groom's); both share this one sheet
+    invite: d.invite === 'Groom' ? 'Groom' : 'Bride',
   };
 }
 
