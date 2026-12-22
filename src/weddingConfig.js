@@ -15,6 +15,7 @@ export default {
   // reads on from the names: "Together with their families, Srishti & Vaibhav cordially invite you…"
   invite: 'cordially invite you to share in two days of love, laughter and blessings, and to stand beside them as they begin their forever.',
   date: '2027-02-02T19:00:00+05:30',
+  countdownTo: '2027-02-01T13:00:00+05:30', // countdown runs to guest check-in (1 Feb, 1:00 PM IST)
   dateText: 'Tuesday, 2 February 2027',
   families: [
     {
@@ -29,7 +30,7 @@ export default {
   // Itinerary section (after the events). icons = file names in public/itinerary/ (without .webp);
   // use "\n" in a name to force a line break. A "pair" shows two events side by side.
   itinerary: {
-    eyebrow: 'Two days of celebration',
+    eyebrow: 'Two days of fun',
     heading: 'Itinerary',
     days: [
       {
@@ -95,8 +96,8 @@ export default {
   ],
   // Event cards (design from wedding-invitation-2)
   eventsIntro: {
+    eyebrow: 'Join us for',
     heading: 'The Celebrations',
-    lead: 'Days of colour, music and blessings',
   },
   // date: 'YYYY-MM-DD' (shown as "TUE · 02 FEB 2027")
   // icon: 'rings' | 'mehendi' | 'haldi' | 'sangeet' | 'mandap' | 'diya'

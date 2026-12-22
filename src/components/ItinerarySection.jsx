@@ -5,7 +5,7 @@
 import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react'
 import { motion, useScroll } from 'framer-motion'
 import c from '../weddingConfig'
-import { Toran } from './Deco'
+import { Divider, Reveal, Toran } from './Deco'
 
 const IMG = 'itinerary/'
 
@@ -155,8 +155,12 @@ export default function ItinerarySection() {
       {/* same marigold garland as the top of the events section */}
       <Toran />
       <div className="mx-auto max-w-[430px] px-3.5 pt-20 pb-16">
-        {it.eyebrow && <p className="text-xs uppercase tracking-[0.28em] text-champagne/85">{it.eyebrow}</p>}
-        <h2 className="h !mb-0 mt-1.5 text-champagne">{it.heading || 'Itinerary'}</h2>
+        {/* subtitle / glowing title / separator, matching the Our Story heading */}
+        <Reveal>
+          {it.eyebrow && <p className="mb-2 text-xs uppercase tracking-[0.28em] text-champagne/80">{it.eyebrow}</p>}
+          <h2 className="h !mb-2 shimmer-gold">{it.heading || 'Itinerary'}</h2>
+          <Divider dark />
+        </Reveal>
 
         {it.days.map((day) => (
           // one cream arch per day (same arch style as the portraits / RSVP)

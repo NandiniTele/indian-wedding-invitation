@@ -4,7 +4,7 @@
 // "Event cards" in index.css; the SVG symbols they reference are in EventsDefs.jsx.
 import { useEffect, useId, useRef, useState } from 'react'
 import c from '../weddingConfig'
-import { Mandala, Toran } from './Deco'
+import { Divider, Mandala, Reveal, Toran } from './Deco'
 import EventsDefs from './EventsDefs'
 
 const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
@@ -636,7 +636,7 @@ function EventCard({ event, flip }) {
 export default function EventsSection() {
   const events = c.events || []
   if (!events.length) return null
-  const { heading = 'The Celebrations', lead = '' } = c.eventsIntro || {}
+  const { eyebrow = '', heading = 'The Celebrations' } = c.eventsIntro || {}
 
   return (
     <section className="events-sec paper text-maroon relative overflow-hidden">
@@ -644,13 +644,12 @@ export default function EventsSection() {
       <PlantDefs />
       <Toran />
       <div className="mx-auto grid w-full max-w-[560px] min-w-0 grid-cols-[minmax(0,1fr)] justify-items-center gap-[14px] px-[6px] pt-20 pb-16 text-center">
-        <svg className="h-[28px] w-[180px] max-w-full text-ev-gold" aria-hidden="true">
-          <use href="#div" />
-        </svg>
-
-        <h2 className="font-cinzel text-[1.35rem] tracking-[0.12em] text-ev-gold uppercase">{heading}</h2>
-
-        {lead && <p className="max-w-[36ch] text-[1.1rem] italic">{lead}</p>}
+        {/* heading copied from "The Celebrated Couple" (FamilySection): subtitle, title, separator */}
+        <Reveal className="w-full mb-6">
+          {eyebrow && <p className="uppercase tracking-[0.28em] text-xs text-gold mb-2">{eyebrow}</p>}
+          <h2 className="h !mb-2">{heading}</h2>
+          <Divider />
+        </Reveal>
 
         <div className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)] justify-items-center gap-[46px] pt-[10px]">
           {events.map((event, i) => (
