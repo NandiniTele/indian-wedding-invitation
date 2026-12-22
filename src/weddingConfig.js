@@ -79,7 +79,7 @@ export default {
       image: 'events/mehendi.webp',
       titleColor: '#566a30',
       // painted base (replaces the forest): corner cluster, centre ornament, watercolour wash
-      flora: { corner: 'events/flora/mehendi-corner.webp', center: 'events/flora/mehendi-center.webp', wash: '#b9cf9c' },
+      flora: { corner: 'events/flora/mehendi-corner.webp', center: 'events/flora/mehendi-center.webp', wash: '#b9cf9c', cornerScale: 1.1 },
       accent: '#9fd27a',
       date: '2027-02-01',
       time: '1:00 PM',

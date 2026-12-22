@@ -248,14 +248,16 @@ function Flora({ flora }) {
   }, [shown])
 
   const cls = shown ? ' shown' : ''
+  // optional per-event size tweak (default corner width is 37.5% of the card, set in index.css)
+  const cornerSize = flora.cornerScale ? { width: `${37.5 * flora.cornerScale}%` } : undefined
   return (
     <>
       {flora.wash && <div className={`flora-wash${cls}`} style={{ '--wash': flora.wash }} aria-hidden="true" />}
       <div ref={ref} className={`flora pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[30%]${cls}`} aria-hidden="true">
         {/* centre arch first, so the corner clusters sit in front of it */}
         {flora.center && <img src={flora.center} alt="" className="flora-center" />}
-        <img src={flora.corner} alt="" className="flora-corner l" />
-        <img src={flora.corner} alt="" className="flora-corner r" />
+        <img src={flora.corner} alt="" className="flora-corner l" style={cornerSize} />
+        <img src={flora.corner} alt="" className="flora-corner r" style={cornerSize} />
       </div>
     </>
   )
