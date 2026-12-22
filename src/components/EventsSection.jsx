@@ -165,7 +165,8 @@ function PaintedImage({ src, alt }) {
 
 // Per-event flower palette (echoing the PDF borders), used by the pillar vines.
 const PLANTS = {
-  mehendi: { flower: 'rose', c1: '#e58aa5', c2: '#c4567a', leaf: '#6f8f3a', leaf2: '#55752b' }, // pink roses
+  // trying parrot green; previous pink roses were c1 '#e58aa5', c2 '#c4567a'
+  mehendi: { flower: 'rose', c1: '#dee64c', c2: '#b3bd2a', leaf: '#6f8f3a', leaf2: '#55752b' }, // lime-green roses
   rings: { flower: 'blossom', c1: '#4a8ae0', c2: '#a9cdf5', leaf: '#5f8a45', leaf2: '#476e33' }, // blue blossoms
   haldi: { flower: 'marigold', c1: '#f39a1e', c2: '#ffcf40', leaf: '#5d8a32', leaf2: '#456c25' }, // marigolds
   mandap: { flower: 'rose', c1: '#d42a48', c2: '#9e1030', leaf: '#4f7d36', leaf2: '#3b6228' }, // red roses
@@ -414,7 +415,7 @@ function EventCard({ event, flip }) {
             <Mandala className="ev-spin h-full w-full" />
           </div>
 
-        <span className="mt-1 mb-[6px] h-px w-[46px] bg-[var(--ev)]" aria-hidden="true" />
+        <span className="mt-1 mb-[6px] h-px w-[46px] bg-[var(--title)]" aria-hidden="true" />
 
         {/* --ev-ink = the icon's colour (see index.css) */}
         <div className="whitespace-pre-line font-cinzel text-[0.95rem] tracking-[0.06em] text-[var(--ev-ink)]">{event.time}</div>
