@@ -12,7 +12,8 @@ export default {
   groomLabel: 'The Groom',
   brideLine: 'Grace, warmth, and timeless tradition',
   groomLine: 'Poise, strength, and quiet devotion',
-  invite: 'With the blessings of our elders, we cordially invite you to join us for two days of love, laughter, blessings, and unforgettable memories as we begin our forever.',
+  // reads on from the names: "Together with their families, Srishti & Vaibhav cordially invite you…"
+  invite: 'cordially invite you to share in two days of love, laughter and blessings, and to stand beside them as they begin their forever.',
   date: '2027-02-02T19:00:00+05:30',
   dateText: 'Tuesday, 2 February 2027',
   families: [
@@ -24,6 +25,41 @@ export default {
       side: 'Groom',
       parents: 'Smt. Manju & Sh. Rajkumar Aggarwal',
       grandparents: 'Late Smt. Sumitra Devi & Late Sh. Laxmi Narayan Aggarwal',    },
+  ],
+  // Itinerary section (after the events). icons = file names in public/itinerary/ (without .webp);
+  // use "\n" in a name to force a line break. A "pair" shows two events side by side.
+  itinerary: {
+    eyebrow: 'Two days of celebration',
+    heading: 'Itinerary',
+    days: [
+      {
+        label: '1st February',
+        items: [
+          { icons: ['checkin'], name: 'Guest Check-in', time: '1:00 PM' },
+          { icons: ['mehendi-hand'], name: 'Welcome Lunch\n& Mehendi', time: '1:00 PM' },
+          { icons: ['hightea-samosa'], name: 'High-Tea', time: '5:00 PM' },
+          { icons: ['rings'], name: 'Ring Ceremony\n& Sangeet', time: '7:00 PM' },
+          { icons: ['disco', 'cocktails'], name: 'After Party', time: '11:00 PM' },
+        ],
+      },
+      {
+        label: '2nd February',
+        items: [
+          { icons: ['breakfast'], name: 'Breakfast', time: '8:00 AM' },
+          { icons: ['haldi'], name: 'Haldi Carnival', time: '11:00 AM' },
+          { icons: ['ghadoli'], name: 'Bride’s Ghadoli', time: '3:00 PM' },
+          { icons: ['hightea'], name: 'High-Tea', time: '5:00 PM' },
+          { icons: ['sehra'], name: 'Sehra Bandhi', time: '6:00 PM' },
+          { icons: ['baraat'], name: 'Baraat', time: '7:00 PM' },
+          { icons: ['mandap'], name: 'Wedding Festivities', time: '8:00 PM' },
+        ],
+      },
+    ],
+  },
+  // "With Best Compliments From" section (cream, after the itinerary)
+  compliments: [
+    { side: 'Bride Side', names: 'Rahul Sahni, Kanika Sahni, Sahil Sahni & Rudransh Sahni' },
+    { side: 'Groom Side', names: 'Vishesh Aggarwal & Dhairya Gupta' },
   ],
   story: [
     {

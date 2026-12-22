@@ -12,8 +12,7 @@ export default function FooterSection(){
         <Mandala/>
       </motion.div>
       <Reveal delay={.4}>
-        <p className="font-display italic text-xl sm:text-2xl my-6 max-w-md mx-auto leading-relaxed text-ivory/95">Thank you for being part of our story. We can't wait to celebrate with you.</p>
-        <h2 className="bride-groom-names text-4xl sm:text-6xl text-champagne drop-shadow-[0_2px_16px_rgba(232,214,172,0.4)] py-2">{c.bride} <span className="font-display italic font-medium text-2xl sm:text-3xl text-gold mx-1">&amp;</span> {c.groom}</h2>
+        <p className="font-display italic text-xl sm:text-2xl my-6 max-w-md mx-auto leading-relaxed text-ivory/95">Thank you for being part of our story. We can't wait to celebrate with you.</p>        <h2 className="bride-groom-names text-4xl sm:text-6xl text-champagne drop-shadow-[0_2px_16px_rgba(232,214,172,0.4)] py-2">{c.bride} <span className="font-display italic font-medium text-2xl sm:text-3xl text-gold mx-1">&amp;</span> {c.groom}</h2>
         <Divider dark/>
         <p className="font-display font-semibold text-2xl sm:text-3xl tracking-wider text-champagne mt-2">{c.dateText}</p>
         <p className="text-gold text-3xl mt-4" aria-hidden="true">❀ ❦ ❀</p>

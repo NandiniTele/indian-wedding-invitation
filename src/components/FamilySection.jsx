@@ -57,12 +57,13 @@ export default function FamilySection(){
         {c.families.map((f,i)=>(
           <Reveal key={f.side} delay={.2*(i+1)}>
             {i>0?<Divider/>:<div className="h-4"/>}
-            <h3 className="italic text-maroon/85">Parents of the {f.side}</h3>
-            <p className="font-display text-3xl mt-1 mb-4">{f.parents}</p>
             {f.grandparents&&<>
               <h3 className="italic text-maroon/85">Grandparents of the {f.side}</h3>
-              <p className="text-[18px] mt-1">{f.grandparents}</p>
-            </>}          </Reveal>
+              <p className="text-[18px] mt-1 mb-4">{f.grandparents}</p>
+            </>}
+            <h3 className="italic text-maroon/85">Parents of the {f.side}</h3>
+            <p className="font-display text-3xl mt-1">{f.parents}</p>
+          </Reveal>
         ))}
       </div>
     </div>
