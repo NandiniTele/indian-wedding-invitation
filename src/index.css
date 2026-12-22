@@ -15,10 +15,11 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 .frame::before,.frame::after{content:'❦';position:absolute;color:#c5a05a;font-size:26px;line-height:1;pointer-events:none}
 .frame::before{top:8px;left:10px}.frame::after{bottom:8px;right:10px;transform:rotate(180deg)}
 .spin{animation:spin 90s linear infinite}
+.hint-bob{animation:hint-bob 1.6s ease-in-out infinite}
+@keyframes hint-bob{50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.hint-bob{animation:none}}
 .dust{position:fixed;width:4px;height:4px;border-radius:50%;background:#e8c46a;box-shadow:0 0 8px 2px #c5a05a;pointer-events:none;animation:dust 9s ease-in-out infinite}
 @keyframes dust{0%,100%{opacity:0;transform:translateY(20px)}50%{opacity:.8;transform:translate(14px,-40px)}}
-.bars i{display:block;width:3px;height:14px;background:currentColor;animation:bar .9s ease-in-out infinite alternate}
-@keyframes bar{to{height:4px}}
 .bride-groom-names{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;line-height:1.25;letter-spacing:.01em}
 .shimmer{background:linear-gradient(110deg,#701c32 32%,#b8893a 48%,#e8c87a 52%,#701c32 68%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.06em .18em .18em;margin-bottom:-.12em;animation:shine 6s ease-in-out infinite}
 .shimmer-gold{background:linear-gradient(110deg,#e8d6ac 38%,#fff7de 50%,#c5a05a 62%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
@@ -35,7 +36,10 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 .ev{contain:layout style}
 .ev.flip .art{transform:scaleX(-1)}
 .ev .body{padding:0 19% 6px}
-.ev .body::before{content:"";position:absolute;top:-40px;bottom:-40px;left:15.6%;right:15.6%;z-index:-1;background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--ev) 22%,transparent),transparent 70%)}
+/* Top glow starts exactly at the platform's bottom line (y168 in the 360-wide top artwork,
+   43 units above the body = 11.95% of the card width; card width = 100cqw) */
+.ev{container-type:inline-size}
+.ev .body::before{content:"";position:absolute;top:-11.95cqw;bottom:-40px;left:15.6%;right:15.6%;z-index:-1;background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--wash) 45%,transparent),transparent 70%)}
 .ev .pillar{position:absolute;top:0;bottom:0;width:4.45%;border-left:1.3px solid var(--gold);border-right:1.3px solid var(--gold)}
 .ev .pillar.l{left:11.1%}.ev .pillar.r{right:11.1%}
 .ev .pillar::before,.ev .pillar::after{content:"";position:absolute;left:-1px;right:-1px;height:5px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold)}
@@ -44,11 +48,43 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 .ev .ico path,.ev .ico circle,.ev .ico line,.ev .ico ellipse{stroke:var(--ev-ink);stroke-width:1.7}.ev .art .f{stroke:none!important;opacity:0}
 .ev.play .art .f{animation:ev-fade .9s ease 1.3s forwards!important}
 .ev .art .pkart{fill:#c49a45}
-.ev .art .diya{fill:var(--ev)}
-.ev .sway{transform-box:fill-box;transform-origin:50% 100%;animation:ev-sway 3.8s ease-in-out infinite}
-@keyframes ev-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
+.ev .art .diya{fill:var(--wash)}
+/* Forest trees swing from their base, each on its own timing (set inline per tree) */
+.ev .sway{transform-box:fill-box;transform-origin:50% 100%;animation:ev-sway 3.8s ease-in-out infinite;will-change:transform}
+@keyframes ev-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.ev .sway{animation:none}}
 .ev h3{font-size:2.2rem;line-height:1.05}
+/* Painted flora: watercolour wash + corner clusters + centre ornament, revealed as the card draws */
+.ev .flora-wash{position:absolute;inset-inline:0;bottom:0;height:42%;z-index:0;pointer-events:none;
+  background:radial-gradient(130% 100% at 50% 100%,color-mix(in srgb,var(--wash) 75%,transparent) 0%,color-mix(in srgb,var(--wash) 35%,transparent) 45%,transparent 75%);
+  /* fade out towards both sides too, so the wash has no hard edge at the card's sides */
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);
+  opacity:0;transition:opacity 2.4s ease}
+/* Corner clusters hug the pillar bases: the image's vertical stem lines up with the pillar
+   (pillars sit at 11.1–15.6% from each side) and its base rests on the card's bottom line.
+   Origin is the bottom centre so the mirrored right copy flips in place, not outside the card. */
+.ev .flora-corner{position:absolute;bottom:0;width:37.5%;height:auto;opacity:0;transform-origin:50% 100%;transition:opacity 2.2s ease .3s,transform 2.4s cubic-bezier(.2,.7,.2,1) .3s}
+.ev .flora-corner.l{left:9%;transform:scale(.8)}
+.ev .flora-corner.r{right:9%;transform:scaleX(-1) scale(.8)}
+.ev .flora-center{position:absolute;bottom:0;left:50%;width:46%;height:auto;opacity:0;transform:translate(-50%,10px);transition:opacity 2s ease .9s,transform 2s ease .9s}
+/* revealed by the flora layer's own scroll trigger (.shown), not the card's */
+.ev .flora-wash.shown{opacity:1}
+.ev .flora.shown .flora-corner.l{opacity:1;transform:none}
+.ev .flora.shown .flora-corner.r{opacity:1;transform:scaleX(-1)}
+.ev .flora.shown .flora-center{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.ev .flora-wash,.ev .flora-corner,.ev .flora-center{transition:none}}
+/* Rotating mandala behind each card's details */
+.ev .ev-spin{animation:ev-spin 40s linear infinite paused}
+.ev.inview .ev-spin{animation-play-state:running}
+@keyframes ev-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ev .ev-spin{animation:none}}
+/* Painted doodle: thick mask strokes sweep across, then a fill closes any gaps */
+.ev .paint-stroke{fill:none;stroke:#fff;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ev.play .paint-stroke{animation:ev-draw .8s cubic-bezier(.55,0,.25,1) forwards;animation-delay:var(--d,0s)}
+.ev .paint-fill{opacity:0}
+.ev.play .paint-fill{animation:ev-fade .7s ease forwards;animation-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.ev .paint-stroke{stroke-dashoffset:0;animation:none!important}.ev .paint-fill{opacity:1;animation:none!important}}
 @media(max-width:420px){.ev h3{font-size:1.95rem}.ev .body{padding:0 18% 6px}}
 @media(max-width:360px){.ev h3{font-size:1.72rem}.ev .body{padding:0 16.5% 6px}.ev .place{font-size:.9rem}.ev .ev-btn{padding:8px 12px;font-size:.64rem}}
-@media(prefers-reduced-motion:reduce){.events-sec .draw path,.events-sec .draw circle,.events-sec .draw line,.events-sec .draw ellipse{stroke-dashoffset:0;animation:none!important}.ev .art .f{opacity:1;animation:none!important}.ev .sway{animation:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal,.dust{display:none}.spin,.bars i,.shimmer,.shimmer-gold,.flame{animation:none}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.events-sec .draw path,.events-sec .draw circle,.events-sec .draw line,.events-sec .draw ellipse{stroke-dashoffset:0;animation:none!important}.ev .art .f{opacity:1;animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petal,.dust{display:none}.spin,.shimmer,.shimmer-gold,.flame{animation:none}.btn{transition:none}}

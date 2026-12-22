@@ -10,6 +10,8 @@ import HeroSection,{CountdownBand} from './components/HeroSection'
 import FamilySection from './components/FamilySection'
 import StorySection from './components/StorySection'
 import EventsSection from './components/EventsSection'
+import ItinerarySection from './components/ItinerarySection'
+import ComplimentsSection from './components/ComplimentsSection'
 import VenueSection from './components/VenueSection'
 import RSVPSection from './components/RSVPSection'
 import FooterSection from './components/FooterSection'
@@ -29,6 +31,8 @@ function App(){
         <FamilySection/>
         <StorySection/>
         <EventsSection/>
+        <ItinerarySection/>
+        <ComplimentsSection/>
         <VenueSection/>
         <div className="paper"><RSVPSection/></div>
       </main>

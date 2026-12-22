@@ -12,20 +12,55 @@ export default {
   groomLabel: 'The Groom',
   brideLine: 'Grace, warmth, and timeless tradition',
   groomLine: 'Poise, strength, and quiet devotion',
-  invite: 'With the blessings of our elders, we cordially invite you to join us for two days of love, laughter, blessings, and unforgettable memories as we begin our forever.',
+  // reads on from the names: "Together with their families, Srishti & Vaibhav cordially invite you…"
+  invite: 'cordially invite you to share in two days of love, laughter and blessings, and to stand beside them as they begin their forever.',
   date: '2027-02-02T19:00:00+05:30',
+  countdownTo: '2027-02-01T13:00:00+05:30', // countdown runs to guest check-in (1 Feb, 1:00 PM IST)
   dateText: 'Tuesday, 2 February 2027',
   families: [
     {
-      title: "The bride's family",
+      side: 'Bride',
       parents: 'Smt. Ritika & Sh. Rajeev Sahni',
-      line: 'Grand D/o Late Smt. Kamlesh & Late Sh. Satish Chandra Sahni',
-    },
+      grandparents: 'Late Smt. Kamlesh & Late Sh. Satish Chandra Sahni',    },
     {
-      title: "The groom's family",
+      side: 'Groom',
       parents: 'Smt. Manju & Sh. Rajkumar Aggarwal',
-      line: 'Grand S/o Late Smt. Sumitra Devi & Late Sh. Laxmi Narayan Aggarwal',
-    },
+      grandparents: 'Late Smt. Sumitra Devi & Late Sh. Laxmi Narayan Aggarwal',    },
+  ],
+  // Itinerary section (after the events). icons = file names in public/itinerary/ (without .webp);
+  // use "\n" in a name to force a line break. A "pair" shows two events side by side.
+  itinerary: {
+    eyebrow: 'Two days of fun',
+    heading: 'Itinerary',
+    days: [
+      {
+        label: '1st February',
+        items: [
+          { icons: ['checkin'], name: 'Guest Check-in', time: '1:00 PM' },
+          { icons: ['mehendi-hand'], name: 'Welcome Lunch\n& Mehendi', time: '1:00 PM' },
+          { icons: ['hightea-samosa'], name: 'High-Tea', time: '5:00 PM' },
+          { icons: ['rings'], name: 'Ring Ceremony\n& Sangeet', time: '7:00 PM' },
+          { icons: ['disco', 'cocktails'], name: 'After Party', time: '11:00 PM' },
+        ],
+      },
+      {
+        label: '2nd February',
+        items: [
+          { icons: ['breakfast'], name: 'Breakfast', time: '8:00 AM' },
+          { icons: ['haldi'], name: 'Haldi Carnival', time: '11:00 AM' },
+          { icons: ['ghadoli'], name: 'Bride’s Ghadoli', time: '3:00 PM' },
+          { icons: ['hightea'], name: 'High-Tea', time: '5:00 PM' },
+          { icons: ['sehra'], name: 'Sehra Bandhi', time: '6:00 PM' },
+          { icons: ['baraat'], name: 'Baraat', time: '7:00 PM' },
+          { icons: ['mandap'], name: 'Wedding Festivities', time: '8:00 PM' },
+        ],
+      },
+    ],
+  },
+  // "With Best Compliments From" section (cream, after the itinerary)
+  compliments: [
+    { side: 'Bride’s Side', names: 'Rahul, Kanika, Sahil & Rudransh' },
+    { side: 'Groom’s Side', names: 'Vishesh & Dhairya' },
   ],
   story: [
     {
@@ -61,20 +96,27 @@ export default {
   ],
   // Event cards (design from wedding-invitation-2)
   eventsIntro: {
+    eyebrow: 'Join us for',
     heading: 'The Celebrations',
-    lead: 'Days of colour, music and blessings',
   },
   // date: 'YYYY-MM-DD' (shown as "TUE · 02 FEB 2027")
   // icon: 'rings' | 'mehendi' | 'haldi' | 'sangeet' | 'mandap' | 'diya'
   // accent: colour of the icon, dot and glow on that card
   // venue: shown on the card; "View on Map" searches Google Maps for it
   //        (set mapHref to use an exact Google Maps link instead)
+  // image: doodle in public/ painted in under the icon; titleColor: colour of the event name
+  // flora: { corner, center, wash } painted base images in public/events/flora/ (cards without
+  //        it still show the forest)
   // tagline: short bold-italic line under the venue
   // Use '\n' inside time/venue/tagline to force a line break.
   events: [
     {
       name: 'Mehendi',
       icon: 'mehendi',
+      image: 'events/mehendi.webp',
+      titleColor: '#566a30',
+      // painted base (replaces the forest): corner cluster, centre ornament, watercolour wash
+      flora: { corner: 'events/flora/mehendi-corner.webp', center: 'events/flora/mehendi-center.webp', wash: '#b9cf9c', cornerScale: 1.1 },
       accent: '#9fd27a',
       date: '2027-02-01',
       time: '1:00 PM',
@@ -85,6 +127,9 @@ export default {
     {
       name: 'Ring Ceremony',
       icon: 'rings',
+      image: 'events/ring-ceremony.webp',
+      titleColor: '#1278c6',
+      flora: { corner: 'events/flora/ring-ceremony-corner.webp', center: 'events/flora/ring-ceremony-center.webp', wash: '#a9c6ee' },
       accent: '#6fa8f0',
       date: '2027-02-01',
       time: '7:00 PM',
@@ -95,6 +140,9 @@ export default {
     {
       name: 'Haldi Carnival',
       icon: 'haldi',
+      image: 'events/haldi.webp',
+      titleColor: '#f0962a',
+      flora: { corner: 'events/flora/haldi-corner.webp', center: 'events/flora/haldi-center.webp', wash: '#f6d982' },
       accent: '#f5c933',
       date: '2027-02-02',
       time: '11:00 AM',
@@ -105,6 +153,9 @@ export default {
     {
       name: 'Wedding Ceremony',
       icon: 'mandap',
+      image: 'events/wedding.webp',
+      titleColor: '#cc1638',
+      flora: { corner: 'events/flora/wedding-corner.webp', center: 'events/flora/wedding-center.webp', wash: '#f4b8c4' },
       accent: '#ff8a5c',
       date: '2027-02-02',
       time: '7:00 PM',

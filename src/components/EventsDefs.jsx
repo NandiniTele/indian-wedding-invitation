@@ -52,20 +52,25 @@ export default function EventsDefs() {
           />
         </symbol>
 
-        {/* Swaying banana / palm tree illustration */}
-        <symbol id="treeSym" viewBox="0 0 118 167">
+        {/* Mughal cypress ("sarv"): tall teardrop with a curled tip and chevron leaf pattern */}
+        <symbol id="cypressSym" viewBox="0 0 50 160">
+          <path d="M22 158 L23 134 L27 134 L28 158 Z" fill="#6e4a24" />
+          <path d="M25 8 C35 26 47 58 47 88 C47 116 37 132 25 136 C13 132 3 116 3 88 C3 58 15 26 25 8 Z" fill="#2f6624" />
+          <path d="M25 8 C29 2 35 2 37 8 C39 12 35 16 31 14" fill="none" stroke="#2f6624" strokeWidth="2.4" strokeLinecap="round" />
+          <path d="M25 22 C32 38 40 60 40 86 C40 110 33 124 25 128 C17 124 10 110 10 86 C10 60 18 38 25 22 Z" fill="#3d7a2c" />
           <path
-            d="M56.5 164 C56.5 130 57 98 57.5 64 L60.5 64 C61 98 61.5 130 61.5 164 Z"
-            fill="#8b7028"
-            stroke="#d4ab55"
-            strokeWidth="0.85"
-          />
-          <path
-            d="M57 82 H61 M57 98 H61 M56.8 114 H61.2 M56.6 130 H61.4 M56.5 146 H61.5"
+            d="M17 46 L25 54 L33 46 M14 64 L25 74 L36 64 M12 84 L25 94 L38 84 M13 104 L25 114 L37 104"
             fill="none"
-            stroke="#b58f3d"
-            strokeWidth="0.7"
+            stroke="#7fb35c"
+            strokeWidth="1.2"
+            strokeLinecap="round"
           />
+        </symbol>
+
+        {/* Banana / palm tree */}
+        <symbol id="palmSym" viewBox="0 0 118 167">
+          <path d="M56.5 164 C56.5 130 57 98 57.5 64 L60.5 64 C61 98 61.5 130 61.5 164 Z" fill="#8b7028" stroke="#d4ab55" strokeWidth="0.85" />
+          <path d="M57 82 H61 M57 98 H61 M56.8 114 H61.2 M56.6 130 H61.4 M56.5 146 H61.5" fill="none" stroke="#b58f3d" strokeWidth="0.7" />
           <ellipse cx="59" cy="63" rx="4.2" ry="3.2" fill="#9c7a32" stroke="#d4ab55" strokeWidth="0.6" />
           {[
             'M59 59 C38 38 14 40 3 56 C20 55 39 57 59 61 Z',
@@ -73,14 +78,7 @@ export default function EventsDefs() {
             'M59 60 C34 62 12 75 7 95 C22 83 41 72 59 63 Z',
             'M59 60 C84 62 106 75 111 95 C96 83 77 72 59 63 Z',
           ].map((d, i) => (
-            <path
-              key={`rear-${i}`}
-              d={d}
-              fill="#2b5a1e"
-              stroke="#1a3a12"
-              strokeWidth="0.7"
-              strokeLinejoin="round"
-            />
+            <path key={`rear-${i}`} d={d} fill="#2b5a1e" stroke="#1a3a12" strokeWidth="0.7" strokeLinejoin="round" />
           ))}
           {[
             'M59 58 C53 33 53 12 59 2 C65 12 65 33 59 58 Z',
@@ -93,14 +91,7 @@ export default function EventsDefs() {
             'M58 63 C42 77 32 95 33 112 C42 96 51 79 59 64 Z',
             'M60 63 C76 77 86 95 85 112 C76 96 67 79 59 64 Z',
           ].map((d, i) => (
-            <path
-              key={`front-${i}`}
-              d={d}
-              fill={i % 2 === 0 ? '#4e8935' : '#3d772c'}
-              stroke="#214617"
-              strokeWidth="0.75"
-              strokeLinejoin="round"
-            />
+            <path key={`front-${i}`} d={d} fill={i % 2 === 0 ? '#4e8935' : '#3d772c'} stroke="#214617" strokeWidth="0.75" strokeLinejoin="round" />
           ))}
           {[
             'M59 58 Q59 28 59 4',
@@ -113,77 +104,7 @@ export default function EventsDefs() {
             'M58 63 Q44 84 34 109',
             'M60 63 Q74 84 84 109',
           ].map((d, i) => (
-            <path
-              key={`rib-${i}`}
-              d={d}
-              fill="none"
-              stroke="#add47f"
-              strokeWidth="0.7"
-              strokeOpacity="0.82"
-              strokeLinecap="round"
-            />
-          ))}
-        </symbol>
-
-        {/* Layered sage-leaf bush mound */}
-        <symbol id="bushSym" viewBox="0 0 520 308">
-          <path
-            d="M20 304 C10 245 48 192 98 182 C116 118 176 86 242 100 C288 58 368 78 398 140 C458 146 504 205 496 304 Z"
-            fill="#284f1c"
-            stroke="#173110"
-            strokeWidth="2.5"
-          />
-          {[
-            { cx: 74, cy: 268, r: 44, c: '#3b712a', h: '#5a9443' },
-            { cx: 146, cy: 256, r: 52, c: '#447d32', h: '#65a04d' },
-            { cx: 234, cy: 262, r: 54, c: '#3f762d', h: '#5f9a48' },
-            { cx: 326, cy: 258, r: 54, c: '#457e33', h: '#67a24f' },
-            { cx: 416, cy: 264, r: 48, c: '#3d742b', h: '#5d9845' },
-            { cx: 118, cy: 196, r: 46, c: '#4c8839', h: '#6eab56' },
-            { cx: 204, cy: 176, r: 54, c: '#52903f', h: '#75b25c' },
-            { cx: 300, cy: 172, r: 56, c: '#4f8c3c', h: '#73b05a' },
-            { cx: 382, cy: 198, r: 48, c: '#4a8537', h: '#6ba853' },
-            { cx: 254, cy: 122, r: 48, c: '#5c9b47', h: '#82be68' },
-            { cx: 186, cy: 132, r: 38, c: '#569442', h: '#7bb762' },
-            { cx: 326, cy: 134, r: 40, c: '#559341', h: '#79b560' },
-          ].map((m, idx) => (
-            <g key={idx} transform={`translate(${m.cx} ${m.cy})`}>
-              {Array.from({ length: 12 }).map((__, p) => {
-                const rx = (m.r * 0.56).toFixed(1)
-                const ry = (m.r * 0.34).toFixed(1)
-                return (
-                  <ellipse
-                    key={p}
-                    cx={rx}
-                    cy="0"
-                    rx={rx}
-                    ry={ry}
-                    transform={`rotate(${p * 30})`}
-                    fill={m.c}
-                    stroke="#1c3813"
-                    strokeWidth="2"
-                  />
-                )
-              })}
-              {Array.from({ length: 8 }).map((__, p) => {
-                const rx = (m.r * 0.34).toFixed(1)
-                const ry = (m.r * 0.22).toFixed(1)
-                return (
-                  <ellipse
-                    key={`hi-${p}`}
-                    cx={rx}
-                    cy="0"
-                    rx={rx}
-                    ry={ry}
-                    transform={`rotate(${p * 45 + 15})`}
-                    fill={m.h}
-                    stroke="#1e3d14"
-                    strokeWidth="1.5"
-                  />
-                )
-              })}
-              <circle cx="0" cy="0" r={(m.r * 0.16).toFixed(1)} fill={m.h} />
-            </g>
+            <path key={`rib-${i}`} d={d} fill="none" stroke="#add47f" strokeWidth="0.7" strokeOpacity="0.82" strokeLinecap="round" />
           ))}
         </symbol>
 

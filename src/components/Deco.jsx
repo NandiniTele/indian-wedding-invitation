@@ -7,10 +7,11 @@ export function Mandala({className=''}){
   </svg>
 }
 
-export const Divider=({dark=false})=><motion.div initial={{scaleX:0,opacity:0}} whileInView={{scaleX:1,opacity:1}} viewport={{once:true}} transition={{duration:1}} className="flex items-center justify-center gap-3 my-6" aria-hidden="true">
+// center: optional replacement for the middle mandala (e.g. an "&")
+export const Divider=({dark=false,center})=><motion.div initial={{scaleX:0,opacity:0}} whileInView={{scaleX:1,opacity:1}} viewport={{once:true}} transition={{duration:1}} className="flex items-center justify-center gap-3 my-6" aria-hidden="true">
   <i className={`h-px w-20 sm:w-28 bg-gradient-to-r from-transparent ${dark?'to-champagne/80':'to-gold'}`}/>
   <span className="text-gold text-xs">✦</span>
-  <Mandala className="w-9"/>
+  {center||<Mandala className="w-9"/>}
   <span className="text-gold text-xs">✦</span>
   <i className={`h-px w-20 sm:w-28 bg-gradient-to-l from-transparent ${dark?'to-champagne/80':'to-gold'}`}/>
 </motion.div>
