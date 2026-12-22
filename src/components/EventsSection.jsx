@@ -376,7 +376,7 @@ export default function EventsSection() {
     <section className="events-sec paper text-maroon relative overflow-hidden">
       <EventsDefs />
       <Toran />
-      <div className="mx-auto grid w-full max-w-[560px] min-w-0 grid-cols-[minmax(0,1fr)] justify-items-center gap-[14px] px-[14px] pt-20 pb-16 text-center min-[380px]:px-[18px]">
+      <div className="mx-auto grid w-full max-w-[560px] min-w-0 grid-cols-[minmax(0,1fr)] justify-items-center gap-[14px] px-[6px] pt-20 pb-16 text-center">
         <svg className="h-[28px] w-[180px] max-w-full text-ev-gold" aria-hidden="true">
           <use href="#div" />
         </svg>
