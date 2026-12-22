@@ -15,6 +15,9 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 .frame::before,.frame::after{content:'❦';position:absolute;color:#c5a05a;font-size:26px;line-height:1;pointer-events:none}
 .frame::before{top:8px;left:10px}.frame::after{bottom:8px;right:10px;transform:rotate(180deg)}
 .spin{animation:spin 90s linear infinite}
+.hint-bob{animation:hint-bob 1.6s ease-in-out infinite}
+@keyframes hint-bob{50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.hint-bob{animation:none}}
 .dust{position:fixed;width:4px;height:4px;border-radius:50%;background:#e8c46a;box-shadow:0 0 8px 2px #c5a05a;pointer-events:none;animation:dust 9s ease-in-out infinite}
 @keyframes dust{0%,100%{opacity:0;transform:translateY(20px)}50%{opacity:.8;transform:translate(14px,-40px)}}
 .bars i{display:block;width:3px;height:14px;background:currentColor;animation:bar .9s ease-in-out infinite alternate}
