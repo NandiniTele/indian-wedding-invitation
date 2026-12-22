@@ -162,6 +162,93 @@ function PaintedImage({ src, alt }) {
   )
 }
 
+// Flowering plant at each card's base, different per event (echoing the PDF borders).
+// Drawn in a 118×167 box with the ground at y=164 (same footprint the palm trees had).
+const PLANTS = {
+  mehendi: { flower: 'rose', c1: '#e58aa5', c2: '#c4567a', leaf: '#6f8f3a', leaf2: '#55752b' }, // pink rose vine
+  rings: { flower: 'blossom', c1: '#4a8ae0', c2: '#a9cdf5', leaf: '#5f8a45', leaf2: '#476e33' }, // blue blossoms
+  haldi: { flower: 'marigold', c1: '#f39a1e', c2: '#ffcf40', leaf: '#5d8a32', leaf2: '#456c25' }, // marigolds
+  mandap: { flower: 'rose', c1: '#d42a48', c2: '#9e1030', leaf: '#4f7d36', leaf2: '#3b6228' }, // red roses
+}
+const PLANT_STEMS = [
+  'M59 164 C58 130 52 100 54 62 C55 46 50 34 46 22',
+  'M57 122 C44 110 30 102 20 86',
+  'M58 102 C70 90 82 80 92 66',
+  'M56 142 C44 138 36 130 30 118',
+  'M55 80 C62 70 66 60 66 48',
+]
+const PLANT_LEAVES = [
+  [52, 142, -40], [63, 130, 35], [48, 110, -30], [66, 96, 40], [50, 78, -35], [61, 64, 30],
+  [38, 104, -60], [80, 80, 50], [28, 96, -50], [42, 126, -70], [72, 88, 20], [49, 44, -25],
+]
+const PLANT_FLOWERS = [
+  [46, 22, 10], [20, 86, 9], [92, 66, 9], [30, 118, 8], [66, 48, 8], [74, 104, 6], [40, 60, 6], [62, 120, 5],
+]
+
+function Flower({ type, x, y, r, c1, c2 }) {
+  if (type === 'marigold')
+    return (
+      <g transform={`translate(${x} ${y})`}>
+        <circle r={r} fill={c1} stroke="#c96a0a" strokeWidth="0.8" strokeDasharray="2 1.4" />
+        <circle r={r * 0.72} fill={c2} stroke="#e08a14" strokeWidth="0.7" strokeDasharray="1.6 1.2" />
+        <circle r={r * 0.42} fill={c1} />
+        <circle r={r * 0.16} fill="#a5520a" />
+      </g>
+    )
+  if (type === 'blossom')
+    return (
+      <g transform={`translate(${x} ${y})`}>
+        {[0, 72, 144, 216, 288].map((a) => (
+          <ellipse key={a} cx={r * 0.52} rx={r * 0.55} ry={r * 0.34} transform={`rotate(${a})`} fill={c1} stroke={c2} strokeWidth="0.6" />
+        ))}
+        <circle r={r * 0.28} fill="#f6d36b" />
+      </g>
+    )
+  // rose
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <circle r={r} fill={c1} />
+      <circle r={r * 0.64} fill={c2} />
+      <path d={`M${-r * 0.32} 0 a${r * 0.32} ${r * 0.32} 0 1 1 ${r * 0.32} ${r * 0.32}`} fill="none" stroke={c1} strokeWidth="1.2" strokeLinecap="round" />
+    </g>
+  )
+}
+
+// One <symbol> per plant, rendered once per section. Cards reference them with <use>,
+// which keeps the card's line-drawing styles (.draw path …) from turning them into outlines.
+function PlantDefs() {
+  return (
+    <svg aria-hidden="true" className="pointer-events-none absolute h-0 w-0 overflow-hidden" width="0" height="0">
+      <defs>
+        {Object.entries(PLANTS).map(([type, p]) => (
+          <symbol key={type} id={`plant-${type}`} viewBox="0 0 118 167" overflow="visible">
+            {PLANT_STEMS.map((d, i) => (
+              <path key={i} d={d} fill="none" stroke={p.leaf2} strokeWidth={i ? 1.6 : 2.4} strokeLinecap="round" />
+            ))}
+            {PLANT_LEAVES.map(([x, y, a], i) => (
+              <ellipse key={i} cx={x} cy={y} rx="7" ry="3.2" transform={`rotate(${a} ${x} ${y})`} fill={i % 2 ? p.leaf : p.leaf2} />
+            ))}
+            {PLANT_FLOWERS.map(([x, y, r], i) => (
+              <Flower key={i} type={p.flower} x={x} y={y} r={r} c1={p.c1} c2={p.c2} />
+            ))}
+          </symbol>
+        ))}
+      </defs>
+    </svg>
+  )
+}
+
+function Plant({ type, slow }) {
+  const id = PLANTS[type] ? type : 'mandap'
+  return (
+    <g className="f">
+      <g className={`sway${slow ? ' b' : ''}`}>
+        <use href={`#plant-${id}`} x="-30" y="-58" width="118" height="167" />
+      </g>
+    </g>
+  )
+}
+
 function Peacock({ transform, tailDur, headDur }) {
   return (
     <g className="f pkart" transform={transform}>
@@ -223,11 +310,21 @@ function EventCard({ event, flip }) {
     return () => observer.disconnect()
   }, [play])
 
+  // Track whether the card is on screen right now, so the backdrop mandala only turns while visible
+  const [inView, setInView] = useState(false)
+  useEffect(() => {
+    const el = cardRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <article
       ref={cardRef}
       style={{ '--ev': event.accent || '#ecd59a', '--title': event.titleColor || '#701c32' }}
-      className={`ev relative grid w-full min-w-0 max-w-[380px] grid-cols-[minmax(0,1fr)] ${flip ? 'flip' : ''} ${play ? 'play' : ''}`}
+      className={`ev relative grid w-full min-w-0 max-w-[380px] grid-cols-[minmax(0,1fr)] ${flip ? 'flip' : ''} ${play ? 'play' : ''} ${inView ? 'inview' : ''}`}
     >
       {/* Top dome & peacock arch */}
       <svg
@@ -303,7 +400,7 @@ function EventCard({ event, flip }) {
             className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square h-[125%] max-h-[260px] -translate-x-1/2 -translate-y-1/2 opacity-[0.14] [&_svg]:[stroke:var(--ev-ink)]"
             aria-hidden="true"
           >
-            <Mandala className="spin h-full w-full" />
+            <Mandala className="ev-spin h-full w-full" />
           </div>
 
         <span className="mt-1 mb-[6px] h-px w-[46px] bg-[var(--ev)]" aria-hidden="true" />
@@ -343,21 +440,13 @@ function EventCard({ event, flip }) {
         <path d="M6 114 H354" pathLength="1" style={{ '--d': '0.65s' }} />
         <path d="M40 118 H320" pathLength="1" style={{ '--d': '0.95s' }} />
 
-        <g className="f">
-          <g className="sway">
-            <use href="#treeSym" x="-30" y="-58" width="118" height="167" />
-          </g>
-        </g>
+        <Plant type={event.icon} />
         <g className="f">
           <use href="#bushSym" x="-2" y="56" width="104" height="61" />
         </g>
 
         <g transform="translate(360 0) scale(-1 1)">
-          <g className="f">
-            <g className="sway">
-              <use href="#treeSym" x="-30" y="-58" width="118" height="167" />
-            </g>
-          </g>
+          <Plant type={event.icon} slow />
           <g className="f">
             <use href="#bushSym" x="-2" y="56" width="104" height="61" />
           </g>
@@ -375,6 +464,7 @@ export default function EventsSection() {
   return (
     <section className="events-sec paper text-maroon relative overflow-hidden">
       <EventsDefs />
+      <PlantDefs />
       <Toran />
       <div className="mx-auto grid w-full max-w-[560px] min-w-0 grid-cols-[minmax(0,1fr)] justify-items-center gap-[14px] px-[6px] pt-20 pb-16 text-center">
         <svg className="h-[28px] w-[180px] max-w-full text-ev-gold" aria-hidden="true">
