@@ -48,6 +48,12 @@ body{@apply bg-ivory text-maroon font-body text-base sm:text-lg leading-relaxed 
 .ev .sway{transform-box:fill-box;transform-origin:50% 100%;animation:ev-sway 3.8s ease-in-out infinite}
 @keyframes ev-sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg)}}
 .ev h3{font-size:2.2rem;line-height:1.05}
+/* Painted doodle: thick mask strokes sweep across, then a fill closes any gaps */
+.ev .paint-stroke{fill:none;stroke:#fff;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ev.play .paint-stroke{animation:ev-draw .8s cubic-bezier(.55,0,.25,1) forwards;animation-delay:var(--d,0s)}
+.ev .paint-fill{opacity:0}
+.ev.play .paint-fill{animation:ev-fade .7s ease forwards;animation-delay:var(--d,0s)}
+@media(prefers-reduced-motion:reduce){.ev .paint-stroke{stroke-dashoffset:0;animation:none!important}.ev .paint-fill{opacity:1;animation:none!important}}
 @media(max-width:420px){.ev h3{font-size:1.95rem}.ev .body{padding:0 18% 6px}}
 @media(max-width:360px){.ev h3{font-size:1.72rem}.ev .body{padding:0 16.5% 6px}.ev .place{font-size:.9rem}.ev .ev-btn{padding:8px 12px;font-size:.64rem}}
 @media(prefers-reduced-motion:reduce){.events-sec .draw path,.events-sec .draw circle,.events-sec .draw line,.events-sec .draw ellipse{stroke-dashoffset:0;animation:none!important}.ev .art .f{opacity:1;animation:none!important}.ev .sway{animation:none}}

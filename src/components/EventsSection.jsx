@@ -1,9 +1,9 @@
 // Event cards ported from wedding-invitation-2/src/components/CelebrationsSection.jsx
 // (peacock dome arch, line-art drawing animation, swaying palms). Styles live under
 // "Event cards" in index.css; the SVG symbols they reference are in EventsDefs.jsx.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import c from '../weddingConfig'
-import { Toran } from './Deco'
+import { Mandala, Toran } from './Deco'
 import EventsDefs from './EventsDefs'
 
 const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
@@ -127,6 +127,41 @@ function EventIcon({ type }) {
   }
 }
 
+// Event doodle that appears as if painted on in a few broad brush strokes.
+// A mask of thick white strokes (with ragged, displaced edges) sweeps across the
+// picture left-right-left; a final fill guarantees nothing is left unpainted.
+// Animation starts with the card's `play` class (see "Painted doodle" in index.css).
+const PAINT_STROKES = [
+  { d: 'M-30 22 Q150 6 330 26', delay: '0.55s' },
+  { d: 'M330 62 Q150 48 -30 66', delay: '0.80s' },
+  { d: 'M-30 102 Q150 88 330 106', delay: '1.05s' },
+  { d: 'M330 142 Q150 128 -30 146', delay: '1.30s' },
+  { d: 'M-30 180 Q150 166 330 184', delay: '1.55s' },
+]
+
+function PaintedImage({ src, alt }) {
+  const id = useId().replace(/:/g, '')
+  return (
+    <svg className="paint my-2 block h-auto w-full max-w-[280px]" viewBox="0 0 300 190" role="img" aria-label={alt}>
+      <defs>
+        <filter id={`rough-${id}`} x="-10%" y="-20%" width="120%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" />
+          <feDisplacementMap in="SourceGraphic" scale="22" />
+        </filter>
+        <mask id={`paint-${id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="190">
+          <g filter={`url(#rough-${id})`}>
+            {PAINT_STROKES.map((s, i) => (
+              <path key={i} className="paint-stroke" d={s.d} pathLength="1" strokeWidth="52" style={{ '--d': s.delay }} />
+            ))}
+          </g>
+          <rect className="paint-fill" width="300" height="190" fill="#fff" style={{ '--d': '2.15s' }} />
+        </mask>
+      </defs>
+      <image href={src} width="300" height="190" preserveAspectRatio="xMidYMid meet" mask={`url(#paint-${id})`} />
+    </svg>
+  )
+}
+
 function Peacock({ transform, tailDur, headDur }) {
   return (
     <g className="f pkart" transform={transform}>
@@ -191,7 +226,7 @@ function EventCard({ event, flip }) {
   return (
     <article
       ref={cardRef}
-      style={{ '--ev': event.accent || '#ecd59a' }}
+      style={{ '--ev': event.accent || '#ecd59a', '--title': event.titleColor || '#701c32' }}
       className={`ev relative grid w-full min-w-0 max-w-[380px] grid-cols-[minmax(0,1fr)] ${flip ? 'flip' : ''} ${play ? 'play' : ''}`}
     >
       {/* Top dome & peacock arch */}
@@ -253,23 +288,41 @@ function EventCard({ event, flip }) {
 
         <div className="font-cinzel text-[0.68rem] tracking-[0.2em] text-ev-gold">{formatDate(event.date)}</div>
 
-        <h3 className="mt-[2px] whitespace-pre-line font-script font-normal text-maroon">{event.name}</h3>
+        <h3
+          className="mt-[2px] whitespace-pre-line font-script font-normal text-maroon"
+          style={event.titleColor ? { color: event.titleColor } : undefined}
+        >
+          {event.name}
+        </h3>
+
+        {event.image && <PaintedImage src={event.image} alt={`${event.name} illustration`} />}
+
+        {/* Details, with the hero's spinning mandala sized to sit behind just this text block */}
+        <div className="relative isolate grid w-full justify-items-center gap-[3px] py-2">
+          <div
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square h-[125%] max-h-[260px] -translate-x-1/2 -translate-y-1/2 opacity-[0.14] [&_svg]:[stroke:var(--ev-ink)]"
+            aria-hidden="true"
+          >
+            <Mandala className="spin h-full w-full" />
+          </div>
 
         <span className="mt-1 mb-[6px] h-px w-[46px] bg-[var(--ev)]" aria-hidden="true" />
 
-        <div className="whitespace-pre-line font-cinzel text-[0.95rem] tracking-[0.06em]">{event.time}</div>
+        {/* --ev-ink = the icon's colour (see index.css) */}
+        <div className="whitespace-pre-line font-cinzel text-[0.95rem] tracking-[0.06em] text-[var(--ev-ink)]">{event.time}</div>
 
-        <div className="place whitespace-pre-line text-[1rem] leading-[1.3]">{event.venue}</div>
+        <div className="place whitespace-pre-line text-[1rem] leading-[1.3] text-[var(--ev-ink)]">{event.venue}</div>
 
         {event.tagline && (
-          <div className="mt-[2px] whitespace-pre-line text-[1rem] font-bold italic text-maroon">
+          <div className="mt-[2px] whitespace-pre-line text-[1rem] font-bold italic text-[var(--ev-ink)]">
             {event.tagline}
           </div>
         )}
+        </div>
 
         {event.venue && (
           <a
-            className="ev-btn mt-[10px] inline-flex cursor-pointer items-center gap-[6px] rounded-full border border-ev-gold bg-transparent px-[14px] py-[9px] font-cinzel text-[0.68rem] tracking-[0.14em] text-maroon uppercase no-underline transition-colors hover:bg-maroon hover:border-maroon hover:text-ivory"
+            className="ev-btn mt-[10px] inline-flex cursor-pointer items-center gap-[6px] rounded-full border border-[var(--title)] bg-transparent px-[14px] py-[9px] font-cinzel text-[0.68rem] tracking-[0.14em] text-[var(--title)] uppercase no-underline transition-colors hover:bg-[var(--title)] hover:text-ivory"
             target="_blank"
             rel="noopener noreferrer"
             href={event.mapHref || mapsLink(event.venue)}

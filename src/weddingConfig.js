@@ -69,12 +69,15 @@ export default {
   // accent: colour of the icon, dot and glow on that card
   // venue: shown on the card; "View on Map" searches Google Maps for it
   //        (set mapHref to use an exact Google Maps link instead)
+  // image: doodle in public/ painted in under the icon; titleColor: colour of the event name
   // tagline: short bold-italic line under the venue
   // Use '\n' inside time/venue/tagline to force a line break.
   events: [
     {
       name: 'Mehendi',
       icon: 'mehendi',
+      image: 'events/mehendi.webp',
+      titleColor: '#566a30',
       accent: '#9fd27a',
       date: '2027-02-01',
       time: '1:00 PM',
@@ -85,6 +88,8 @@ export default {
     {
       name: 'Ring Ceremony',
       icon: 'rings',
+      image: 'events/ring-ceremony.webp',
+      titleColor: '#1278c6',
       accent: '#6fa8f0',
       date: '2027-02-01',
       time: '7:00 PM',
@@ -95,6 +100,8 @@ export default {
     {
       name: 'Haldi Carnival',
       icon: 'haldi',
+      image: 'events/haldi.webp',
+      titleColor: '#f0962a',
       accent: '#f5c933',
       date: '2027-02-02',
       time: '11:00 AM',
@@ -105,6 +112,8 @@ export default {
     {
       name: 'Wedding Ceremony',
       icon: 'mandap',
+      image: 'events/wedding.webp',
+      titleColor: '#cc1638',
       accent: '#ff8a5c',
       date: '2027-02-02',
       time: '7:00 PM',
