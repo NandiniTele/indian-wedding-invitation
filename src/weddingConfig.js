@@ -185,7 +185,7 @@ const config = {
     // Your live address, e.g. 'https://srishtiwedsvaibhav.com'. WhatsApp needs a full
     // https:// link to show the preview image, so the image only appears once this is set
     // (or VITE_SITE_URL is set at build time, or the site is built on Vercel).
-    siteUrl: 'https://www.vaibhavandsrishti.com',
+    siteUrl: 'https://www.vaibhav-srishti.com',
     image: 'og-image-bride.jpg', // 1200×630 picture in public/ for the bride page; skipped if the file doesn't exist
     imageAlt: 'Srishti & Vaibhav wedding invitation',
     // preview for <site>/groom-invite/ (names in the groom-first order)
