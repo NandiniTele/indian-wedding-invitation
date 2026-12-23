@@ -47,6 +47,12 @@ const config = {
         label: '2nd February',
         items: [
           { icons: ['breakfast'], name: 'Breakfast', time: '8:00 AM' },
+          {
+            pair: [
+              { icon: 'chooda', name: 'Bride’s Chooda', time: '8:30 AM' },
+              { icon: 'reetein', name: 'Groom’s Reetein', time: '8:30 AM' },
+            ],
+          },
           { icons: ['haldi'], name: 'Haldi Carnival', time: '11:00 AM' },
           { icons: ['ghadoli'], name: 'Bride’s Ghadoli', time: '3:00 PM' },
           { icons: ['hightea'], name: 'High-Tea', time: '5:00 PM' },
@@ -237,6 +243,14 @@ function forPage(cfg) {
     brideFrame: out.groomFrame, groomFrame: out.brideFrame,
     families: [...out.families].reverse(),
     compliments: [...(out.compliments || [])].reverse(),
+    // side-by-side itinerary items (Bride's Chooda | Groom's Reetein) swap sides too
+    itinerary: out.itinerary && {
+      ...out.itinerary,
+      days: out.itinerary.days.map((d) => ({
+        ...d,
+        items: d.items.map((it) => (it.pair ? { ...it, pair: [...it.pair].reverse() } : it)),
+      })),
+    },
   }
 }
 
