@@ -5,7 +5,7 @@ import { Mandala } from './Deco'
 const box = 'transition focus:shadow-[0_0_18px_#c5a05a88] w-full mt-1 rounded-md border border-gold bg-white p-3'
 const ATTENDING = 'Joyfully attending'
 const DECLINED = 'Unable to attend'
-const MAX_GUESTS = 3
+const MAX_GUESTS = 5
 const MAX_PDF_BYTES = 3 * 1024 * 1024 // PDFs can't be shrunk in the browser
 const MAX_IMAGE_SIDE = 1600 // px; plenty for reading an Aadhaar card
 
@@ -281,7 +281,7 @@ export default function RSVPSection() {
                   ? `Please upload an Aadhaar for ${guests === 2 ? 'both guests' : `all ${guests} guests`}.`
                   : missing.length === 1
                     ? `Please upload an Aadhaar for guest ${missing[0] + 1}.`
-                    : `Please upload an Aadhaar for guests ${missing.map((i) => i + 1).join(' and ')}.`}
+                    : `Please upload an Aadhaar for guests ${missing.map((i) => i + 1).join(', ').replace(/, (\d+)$/, ' and $1')}.`}
             </p>
           )}
           <p role="status" className="text-center">{msg}</p>
