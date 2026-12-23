@@ -145,6 +145,52 @@ function json(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
+/**
+ * ⚠ Deletes ALL RSVPs: every row under the header, and every file in the Aadhaar folder (moved to
+ * Drive's Bin, recoverable for 30 days). Then numbering restarts at 1. For clearing test data before
+ * the invites go out. Do NOT run once real RSVPs have arrived.
+ * Run from the editor: ▶ Run → clearAllRsvps
+ */
+function clearAllRsvps() {
+  const sheet = getSheet();
+  const rows = sheet.getLastRow() - 1;
+  if (rows > 0) {
+    // Sheets won't delete every non-frozen row, so add one blank row to keep first
+    sheet.insertRowAfter(sheet.getLastRow());
+    sheet.deleteRows(2, rows);
+  }
+
+  const files = getFolder().getFiles();
+  let n = 0;
+  while (files.hasNext()) {
+    files.next().setTrashed(true);
+    n++;
+  }
+
+  PropertiesService.getScriptProperties().setProperty('nextId', '1');
+  Logger.log('Deleted ' + rows + ' RSVP row(s) and ' + n + ' file(s). Next RSVP will get ID 1.');
+}
+
+/**
+ * Reset the RSVP numbering (run from the editor: ▶ Run → resetIds).
+ * The next ID becomes one more than the highest ID still in the sheet, so if you've deleted all
+ * the test rows, numbering starts again at 1. Delete the test Aadhaar files from the Drive folder
+ * too, so new files (1_1.jpg …) don't share names with old ones.
+ */
+function resetIds() {
+  const sheet = getSheet();
+  const rows = sheet.getLastRow() - 1; // minus the header row
+  let maxId = 0;
+  if (rows > 0) {
+    sheet.getRange(2, 1, rows, 1).getValues().forEach(function (r) {
+      const n = Number(r[0]);
+      if (n > maxId) maxId = n;
+    });
+  }
+  PropertiesService.getScriptProperties().setProperty('nextId', String(maxId + 1));
+  Logger.log('Next RSVP will get ID ' + (maxId + 1));
+}
+
 /** Run once from the editor (▶ Run → setup) to create the sheet tab and Drive folder and grant permissions. */
 function setup() {
   getSheet();
