@@ -188,7 +188,7 @@ const config = {
   },
   rsvp: {
     // Paste the Google Apps Script web-app URL here (see apps-script/SETUP.md).
-    endpoint: '',
+    endpoint: 'https://script.google.com/macros/s/AKfycbxxdT_U7KdCaEm0XqpUYzulUqIrK7SgS7sGECpi-9W9sSEeb3_h7cwCnBZrzMywFYlu/exec',
     whatsapp: '',
     deadline: '10th January 2027', // shown as "Please let us know by …"
     aadhaarNote: 'Please upload a photo or PDF for hotel check-in.',

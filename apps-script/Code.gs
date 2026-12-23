@@ -9,6 +9,11 @@
  * Setup: see SETUP.md in this folder.
  */
 
+// Optional: the ID of an existing Google Sheet to write to (the long part of its address,
+// /spreadsheets/d/<ID>/edit). Leave '' and `setup` creates a "Wedding RSVPs" Sheet in your Drive
+// (or uses the Sheet the script was opened from) and remembers it.
+const SHEET_ID = '';
+const SHEET_TITLE = 'Wedding RSVPs';
 const SHEET_NAME = 'RSVPs';
 const FOLDER_NAME = 'Wedding RSVP – Aadhaar (private)';
 const MAX_GUESTS = 3;
@@ -99,7 +104,7 @@ function validate(d) {
 }
 
 function getSheet() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) {
@@ -108,6 +113,20 @@ function getSheet() {
     sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
   }
   return sheet;
+}
+
+// The RSVP spreadsheet: SHEET_ID if set, else the one remembered from setup, else the Sheet this
+// script is attached to, else a new private "Wedding RSVPs" Sheet in your Drive (created once).
+function getSpreadsheet() {
+  if (SHEET_ID) return SpreadsheetApp.openById(SHEET_ID);
+  const props = PropertiesService.getScriptProperties();
+  const savedId = props.getProperty('sheetId');
+  if (savedId) {
+    try { return SpreadsheetApp.openById(savedId); } catch (e) { /* deleted — make a new one */ }
+  }
+  const ss = SpreadsheetApp.getActiveSpreadsheet() || SpreadsheetApp.create(SHEET_TITLE);
+  props.setProperty('sheetId', ss.getId());
+  return ss;
 }
 
 // Private folder in the owner's Drive, created on first use. Never shared.
@@ -130,5 +149,6 @@ function json(obj) {
 function setup() {
   getSheet();
   const folder = getFolder();
+  Logger.log('Ready. Sheet: ' + getSheet().getParent().getUrl());
   Logger.log('Ready. Aadhaar folder: ' + folder.getUrl());
 }
