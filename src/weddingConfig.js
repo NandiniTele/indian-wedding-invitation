@@ -15,7 +15,7 @@ const config = {
   // reads on from the names: "Together with their families, Srishti & Vaibhav cordially invite you…"
   invite: 'cordially invite you to share in two days of love, laughter and blessings, and to stand beside them as they begin their forever.',
   date: '2027-02-02T19:00:00+05:30',
-  countdownTo: '2027-02-01T13:00:00+05:30', // countdown runs to guest check-in (1 Feb, 1:00 PM IST)
+  countdownTo: '2027-02-01T12:00:00+05:30', // countdown runs to guest check-in (1 Feb, 12:00 PM IST)
   dateText: 'Tuesday, 2 February 2027',
   families: [
     {
@@ -36,7 +36,7 @@ const config = {
       {
         label: '1st February',
         items: [
-          { icons: ['checkin'], name: 'Guest Check-in', time: '1:00 PM' },
+          { icons: ['checkin'], name: 'Guest Check-in', time: '12:00 PM' },
           { icons: ['mehendi-hand'], name: 'Welcome Lunch\n& Mehendi', time: '1:00 PM' },
           { icons: ['hightea-samosa'], name: 'High-Tea', time: '5:00 PM' },
           { icons: ['rings'], name: 'Ring Ceremony\n& Sangeet', time: '7:00 PM' },
