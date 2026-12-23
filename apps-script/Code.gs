@@ -66,13 +66,19 @@ function doGet() {
 function validate(d) {
   const fail = function (msg) { const e = new Error(msg); e.userMessage = true; throw e; };
   const name = String(d.name || '').trim();
-  const phone = String(d.phone || '').trim();
   const attending = String(d.attending || '').trim();
   const message = String(d.message || '').trim().slice(0, 1000);
-  const digits = phone.replace(/\D/g, '');
+
+  // Valid Indian mobile: 10 digits starting 6–9 (a leading +91 / 91 / 0 is accepted and dropped)
+  let phone = String(d.phone || '').replace(/[\s-]/g, '');
+  if (/^\+?\d+$/.test(phone)) {
+    phone = phone.replace(/^\+/, '');
+    if (phone.length === 12 && phone.indexOf('91') === 0) phone = phone.slice(2);
+    else if (phone.length === 11 && phone.charAt(0) === '0') phone = phone.slice(1);
+  }
 
   if (!name || name.length > 120) fail('Please enter your name.');
-  if (digits.length < 10 || digits.length > 15) fail('Enter a valid phone number with 10 to 15 digits.');
+  if (!/^[6-9]\d{9}$/.test(phone)) fail('Please enter a valid 10-digit mobile number.');
   if (attending !== 'Joyfully attending' && attending !== 'Unable to attend') fail('Please choose your attendance.');
 
   const isAttending = attending === 'Joyfully attending';
