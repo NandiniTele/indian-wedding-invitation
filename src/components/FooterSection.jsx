@@ -7,7 +7,7 @@ export default function FooterSection(){
   return <footer className="velvet text-center overflow-hidden">
     <Toran/>
     <div className="px-6 py-28">
-      <motion.div initial={{rotate:-90,scale:.4,opacity:0}} whileInView={{rotate:0,scale:1,opacity:1}} viewport={{once:true}} transition={{duration:2.2}} className="w-56 mx-auto">
+      <motion.div initial={{rotate:-90,rotateX:25,scale:.4,opacity:0,transformPerspective:1000}} whileInView={{rotate:0,rotateX:0,scale:1,opacity:1}} viewport={{once:true}} transition={{duration:2.2,ease:[.22,1,.36,1]}} className="w-56 mx-auto">
         <Mandala/>
       </motion.div>
       <Reveal delay={.4}>

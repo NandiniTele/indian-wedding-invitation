@@ -1,6 +1,6 @@
 import {motion,useReducedMotion} from 'framer-motion'
 import c from '../weddingConfig'
-import {Divider,Reveal,Toran} from './Deco'
+import {Divider,Reveal,Tilt3D,Toran} from './Deco'
 
 export default function StorySection(){
   const still=useReducedMotion()
@@ -40,15 +40,17 @@ export default function StorySection(){
                 delay={.1}
                 className={`text-left ${right?'md:col-start-2':'md:col-start-1 md:text-right'}`}
               >
-                <div className="frame bg-deep/65 backdrop-blur-sm p-6 sm:p-8 rounded-lg">
-                  <div className={`flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.22em] text-gold ${right?'':'md:justify-end'}`}>
-                    {item.stage&&<span>{item.stage}</span>}
-                    {item.stage&&item.date&&<span aria-hidden="true">•</span>}
-                    {item.date&&<span className="text-champagne/90">{item.date}</span>}
+                <Tilt3D max={6}>
+                  <div className="frame bg-deep/65 backdrop-blur-sm p-6 sm:p-8 rounded-lg">
+                    <div className={`flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.22em] text-gold ${right?'':'md:justify-end'}`}>
+                      {item.stage&&<span>{item.stage}</span>}
+                      {item.stage&&item.date&&<span aria-hidden="true">•</span>}
+                      {item.date&&<span className="text-champagne/90">{item.date}</span>}
+                    </div>
+                    <h3 className="font-display text-3xl text-ivory mt-2">{item.title}</h3>
+                    <p className="text-champagne/90 mt-3 leading-relaxed">{item.text}</p>
                   </div>
-                  <h3 className="font-display text-3xl text-ivory mt-2">{item.title}</h3>
-                  <p className="text-champagne/90 mt-3 leading-relaxed">{item.text}</p>
-                </div>
+                </Tilt3D>
               </Reveal>
             </div>
           })}

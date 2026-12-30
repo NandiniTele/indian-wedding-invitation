@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react'
 import {X,ChevronLeft,ChevronRight} from 'lucide-react'
 import {motion,useReducedMotion} from 'framer-motion'
 import c from '../weddingConfig'
-import {Divider,Reveal} from './Deco'
+import {Divider,Reveal,Tilt3D} from './Deco'
 
 const normalize=p=>typeof p==='string'?{src:p,caption:'',theme:''}:p
 
@@ -36,31 +36,33 @@ export default function PhotoGallery(){
       <div className="columns-2 md:columns-3 gap-4 sm:gap-6">
         {items.map((p,i)=>(
           <Reveal key={p.src} delay={(i%3)*.12} className="mb-4 sm:mb-6 break-inside-avoid">
-            <button
-              type="button"
-              onClick={()=>set(i)}
-              aria-label={`Open photo ${i+1}${p.caption?`: ${p.caption}`:''}`}
-              className="frame block w-full p-1.5 bg-ivory text-left shadow-xl group transition hover:shadow-2xl"
-            >
-              <span className="block relative overflow-hidden rounded-sm">
-                <img
-                  src={p.src}
-                  alt={p.caption||`Pre-wedding photo ${i+1}`}
-                  loading="lazy"
-                  className="w-full h-auto block transition duration-700 group-hover:scale-105"
-                />
-                {p.theme&&(
-                  <span className="absolute top-3 left-3 bg-deep/80 backdrop-blur-sm text-champagne border border-gold/50 text-[10px] sm:text-xs uppercase tracking-[0.18em] px-2.5 py-1 rounded-full">
-                    {p.theme}
+            <Tilt3D max={7}>
+              <button
+                type="button"
+                onClick={()=>set(i)}
+                aria-label={`Open photo ${i+1}${p.caption?`: ${p.caption}`:''}`}
+                className="frame block w-full p-1.5 bg-ivory text-left shadow-xl group transition hover:shadow-2xl"
+              >
+                <span className="block relative overflow-hidden rounded-sm">
+                  <img
+                    src={p.src}
+                    alt={p.caption||`Pre-wedding photo ${i+1}`}
+                    loading="lazy"
+                    className="w-full h-auto block transition duration-700 group-hover:scale-105"
+                  />
+                  {p.theme&&(
+                    <span className="absolute top-3 left-3 bg-deep/80 backdrop-blur-sm text-champagne border border-gold/50 text-[10px] sm:text-xs uppercase tracking-[0.18em] px-2.5 py-1 rounded-full">
+                      {p.theme}
+                    </span>
+                  )}
+                </span>
+                {cfg.showCaptions!==false&&p.caption&&(
+                  <span className="block px-2 pt-2.5 pb-1 text-xs sm:text-sm italic text-maroon/85 leading-snug">
+                    {p.caption}
                   </span>
                 )}
-              </span>
-              {cfg.showCaptions!==false&&p.caption&&(
-                <span className="block px-2 pt-2.5 pb-1 text-xs sm:text-sm italic text-maroon/85 leading-snug">
-                  {p.caption}
-                </span>
-              )}
-            </button>
+              </button>
+            </Tilt3D>
           </Reveal>
         ))}
       </div>
@@ -79,9 +81,9 @@ export default function PhotoGallery(){
         <div className="relative">
           <motion.img
             key={n}
-            initial={still?{opacity:1}:{opacity:0,scale:.98}}
-            animate={{opacity:1,scale:1}}
-            transition={{duration:.25}}
+            initial={still?{opacity:1}:{opacity:0,scale:.94,rotateX:10,transformPerspective:1000}}
+            animate={{opacity:1,scale:1,rotateX:0}}
+            transition={{duration:.35,ease:[.22,1,.36,1]}}
             src={current.src}
             alt={current.caption||`Photo ${n+1}`}
             className="max-h-[72vh] max-w-full mx-auto rounded-lg border border-gold/60 shadow-2xl"

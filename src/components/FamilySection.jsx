@@ -1,6 +1,6 @@
 import {motion,useReducedMotion} from 'framer-motion'
 import c from '../weddingConfig'
-import {Divider,Mandala,Reveal} from './Deco'
+import {Divider,Mandala,Reveal,Tilt3D} from './Deco'
 
 export default function FamilySection(){
   const still=useReducedMotion()
@@ -20,23 +20,25 @@ export default function FamilySection(){
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-14 mt-12 mb-20">
         {portraits.map((p,idx)=>(
           <Reveal key={p.role} delay={idx*.18} className="flex flex-col items-center">
-            <div className="relative w-full max-w-sm">
-              <div className="absolute -inset-4 rounded-t-full border border-gold/30 pointer-events-none" aria-hidden="true"/>
-              <Mandala className="w-14 h-14 mx-auto -mb-5 relative z-10 bg-ivory rounded-full p-1 border border-gold/60"/>
-              <motion.div
-                initial={still?{opacity:1}:{clipPath:'inset(10% 10% 10% 10%)',opacity:.4}}
-                whileInView={{clipPath:'inset(0% 0% 0% 0%)',opacity:1}}
-                viewport={{once:true,amount:.2}}
-                transition={{duration:1.1,delay:idx*.15}}
-                className="arch overflow-hidden bg-deep/5 group"
-              >
-                <img
-                  src={p.src}
-                  alt={`${p.name} — ${p.role}`}
-                  className="w-full aspect-[3/4] object-cover object-top transition duration-700 group-hover:scale-105"
-                />
-              </motion.div>
-            </div>
+            <Tilt3D max={7} className="relative w-full max-w-sm">
+              <div className="relative w-full">
+                <div className="absolute -inset-4 rounded-t-full border border-gold/30 pointer-events-none" aria-hidden="true"/>
+                <Mandala className="w-14 h-14 mx-auto -mb-5 relative z-10 bg-ivory rounded-full p-1 border border-gold/60"/>
+                <motion.div
+                  initial={still?{opacity:1}:{clipPath:'inset(10% 10% 10% 10%)',opacity:.4}}
+                  whileInView={{clipPath:'inset(0% 0% 0% 0%)',opacity:1}}
+                  viewport={{once:true,amount:.2}}
+                  transition={{duration:1.1,delay:idx*.15}}
+                  className="arch overflow-hidden bg-deep/5 group"
+                >
+                  <img
+                    src={p.src}
+                    alt={`${p.name} — ${p.role}`}
+                    className="w-full aspect-[3/4] object-cover object-top transition duration-700 group-hover:scale-105"
+                  />
+                </motion.div>
+              </div>
+            </Tilt3D>
             <div className="mt-7">
               <span className="inline-block uppercase tracking-[0.24em] text-xs text-gold border-b border-gold/50 pb-1">{p.role}</span>
               <h3 className="bride-groom-names text-3xl sm:text-4xl mt-3 leading-tight text-maroon">{p.name}</h3>

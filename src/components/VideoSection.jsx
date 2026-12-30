@@ -2,7 +2,7 @@ import {useRef,useState} from 'react'
 import {Play} from 'lucide-react'
 import {motion,useReducedMotion} from 'framer-motion'
 import c from '../weddingConfig'
-import {Divider,Reveal,Toran} from './Deco'
+import {Divider,Reveal,Tilt3D,Toran} from './Deco'
 
 export default function VideoSection(){
   const [playing,setPlaying]=useState(false)
@@ -28,13 +28,14 @@ export default function VideoSection(){
         {c.videoSubtitle&&<p className="italic text-champagne/90 max-w-lg mx-auto mb-12">{c.videoSubtitle}</p>}
       </Reveal>
 
-      <motion.div
-        initial={still?{opacity:1}:{opacity:0,y:28,scale:.98}}
-        whileInView={{opacity:1,y:0,scale:1}}
-        viewport={{once:true,amount:.2}}
-        transition={{duration:1}}
-        className="frame p-2 sm:p-3 bg-deep/75 rounded-xl lux-card"
-      >
+      <Tilt3D max={4}>
+        <motion.div
+          initial={still?{opacity:1}:{opacity:0,y:28,scale:.98,rotateX:10,transformPerspective:1100}}
+          whileInView={{opacity:1,y:0,scale:1,rotateX:0}}
+          viewport={{once:true,amount:.2}}
+          transition={{duration:1,ease:[.22,1,.36,1]}}
+          className="frame p-2 sm:p-3 bg-deep/75 rounded-xl lux-card"
+        >
         <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black">
           {!playing?(
             <button
@@ -73,7 +74,8 @@ export default function VideoSection(){
             />
           )}
         </div>
-      </motion.div>
+        </motion.div>
+      </Tilt3D>
     </div>
   </section>
 }

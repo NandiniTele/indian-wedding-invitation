@@ -7,6 +7,7 @@ import InvitationOpening from './components/InvitationOpening'
 import ScrollTools from './components/ScrollTools'
 import {Ambient} from './components/Deco'
 import HeroSection,{CountdownBand} from './components/HeroSection'
+import EnvelopeNote from './components/EnvelopeNote'
 import FamilySection from './components/FamilySection'
 import StorySection from './components/StorySection'
 import EventTimeline from './components/EventTimeline'
@@ -28,6 +29,7 @@ function App(){
       <main>
         <HeroSection/>
         <CountdownBand/>
+        <EnvelopeNote/>
         <FamilySection/>
         <StorySection/>
         <EventTimeline/>

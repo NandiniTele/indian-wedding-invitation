@@ -1,4 +1,4 @@
-import {motion,useReducedMotion} from 'framer-motion'
+import {motion,useMotionValue,useReducedMotion,useSpring,useTransform} from 'framer-motion'
 
 export function Mandala({className=''}){
   return <svg viewBox="-50 -50 100 100" className={className} fill="none" stroke="#c5a05a" strokeWidth=".5" aria-hidden="true">
@@ -17,7 +17,48 @@ export const Divider=({dark=false})=><motion.div initial={{scaleX:0,opacity:0}} 
 
 export const Reveal=({children,delay=0,x=0,...p})=>{
   const still=useReducedMotion()
-  return <motion.div initial={still?{opacity:1}:{opacity:0,y:x?0:28,x}} whileInView={{opacity:1,x:0,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.85,delay}} {...p}>{children}</motion.div>
+  return <motion.div
+    initial={still?{opacity:1}:{opacity:0,y:x?0:28,x,rotateX:x?0:12,rotateY:x?(x>0?-10:10):0,transformPerspective:1000}}
+    whileInView={{opacity:1,x:0,y:0,rotateX:0,rotateY:0}}
+    viewport={{once:true,amount:.15}}
+    transition={{duration:.9,delay,ease:[.22,1,.36,1]}}
+    {...p}
+  >{children}</motion.div>
+}
+
+export function Tilt3D({children,className='',max=7}){
+  const still=useReducedMotion()
+  const mx=useMotionValue(0)
+  const my=useMotionValue(0)
+  const sx=useSpring(mx,{stiffness:180,damping:22})
+  const sy=useSpring(my,{stiffness:180,damping:22})
+  const rotateY=useTransform(sx,[-.5,.5],[-max,max])
+  const rotateX=useTransform(sy,[-.5,.5],[max,-max])
+
+  if(still){
+    return <div className={className}>{children}</div>
+  }
+
+  const onMove=e=>{
+    const rect=e.currentTarget.getBoundingClientRect()
+    if(!rect.width||!rect.height)return
+    mx.set((e.clientX-rect.left)/rect.width-.5)
+    my.set((e.clientY-rect.top)/rect.height-.5)
+  }
+
+  const onLeave=()=>{
+    mx.set(0)
+    my.set(0)
+  }
+
+  return <motion.div
+    onMouseMove={onMove}
+    onMouseLeave={onLeave}
+    style={{rotateX,rotateY,transformPerspective:1000,transformStyle:'preserve-3d'}}
+    className={className}
+  >
+    {children}
+  </motion.div>
 }
 
 export const Ambient=()=><div aria-hidden="true">

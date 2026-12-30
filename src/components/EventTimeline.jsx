@@ -1,6 +1,6 @@
 import {motion,useReducedMotion} from 'framer-motion'
 import c from '../weddingConfig'
-import {Reveal,Divider,Toran} from './Deco'
+import {Reveal,Divider,Tilt3D,Toran} from './Deco'
 import {EventFx} from './Effects'
 
 const bg=['#8a5a0a','#1f4536','#4b1942','#701c32','#1d2750']
@@ -33,15 +33,17 @@ export default function EventTimeline(){
           )}
 
           {g.filter(e=>e.photo).map(e=>(
-            <Reveal key={e.photo} className="max-w-lg mx-auto mt-6 frame p-2 bg-black/20 rounded-lg lux-card">
-              <div className="overflow-hidden rounded">
-                <img
-                  src={e.photo}
-                  alt={e.name+' ceremony'}
-                  loading="lazy"
-                  className="w-full h-auto max-h-[520px] object-cover object-top transition duration-700 hover:scale-105"
-                />
-              </div>
+            <Reveal key={e.photo} className="max-w-lg mx-auto mt-6">
+              <Tilt3D max={6} className="frame p-2 bg-black/20 rounded-lg lux-card">
+                <div className="overflow-hidden rounded">
+                  <img
+                    src={e.photo}
+                    alt={e.name+' ceremony'}
+                    loading="lazy"
+                    className="w-full h-auto max-h-[520px] object-cover object-top transition duration-700 hover:scale-105"
+                  />
+                </div>
+              </Tilt3D>
             </Reveal>
           ))}
 

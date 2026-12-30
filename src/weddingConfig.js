@@ -148,7 +148,7 @@ export default {
   videoPoster: '',
   videoTitle: 'The Pre-Wedding Film',
   videoSubtitle: 'A glimpse into our quiet moments before the celebrations begin.',
-  music: '', // e.g. 'music.mp3'; empty plays a soft built-in melody
+  music: 'music.mp3', // e.g. 'music.mp3'; empty plays a soft built-in melody
   rsvp: {
     endpoint: '/api/rsvp',
     whatsapp: '',
